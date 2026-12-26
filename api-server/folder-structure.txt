@@ -1,0 +1,35 @@
+api-server/
+├── src/
+│   ├── api/
+│   │   ├── v1/
+│   │   │   ├── routes/
+│   │   │   │   ├── health.routes.ts
+│   │   │   │   ├── auth.routes.ts
+│   │   │   │   ├── organization.routes.ts
+│   │   │   │   └── scholarship.routes.ts
+│   │   │   ├── controllers/
+│   │   │   ├── schemas/
+│   │   │   └── index.ts
+│   │   └── index.ts
+│   ├── modules/
+│   │   ├── auth/
+│   │   ├── organization/
+│   │   ├── scholarship/
+│   │   └── application/
+│   ├── config/
+│   │   ├── env.ts
+│   │   └── logger.ts
+│   ├── middleware/
+│   │   ├── request-id.ts
+│   │   └── error-handler.ts
+│   ├── observability/
+│   │   ├── metrics.ts
+│   │   ├── tracing.ts
+│   │   └── instrumentation.ts
+│   ├── database/
+│   ├── app.ts
+│   └── server.ts
+├── tests/
+├── logs/
+├── .env
+└── package.json
