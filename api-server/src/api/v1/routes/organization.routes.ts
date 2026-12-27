@@ -2,7 +2,9 @@ import { Router } from "express";
 import { authenticate } from "../../../middleware/authenticate";
 import { requireOrganization } from "../../../middleware/require-organization";
 import { requireRole } from "../../../middleware/require-role";
-
+import {
+  previewVerificationController,
+} from "../controllers/verification.controller";
 import {
   getOrganizationController,
   getMembersController,
@@ -136,5 +138,19 @@ router.patch(
   requireRole("OWNER", "ADMIN"),
 
   updateCampaignStatusController,
+);
+
+router.post(
+  "/:organizationId/applications/:applicationId/verification-preview",
+
+  trackRoute(
+    "/api/v1/organizations/:organizationId/applications/:applicationId/verification-preview",
+  ),
+
+  authenticate,
+  requireOrganization,
+  requireRole("OWNER", "ADMIN", "REVIEWER"),
+
+  previewVerificationController,
 );
 export default router;
