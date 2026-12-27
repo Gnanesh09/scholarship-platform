@@ -15,6 +15,13 @@ import {
   getApplicationController,
 } from "../controllers/scholarship.controller";
 
+import {
+  uploadDocument,
+} from "../../../middleware/upload.middleware";
+
+import {
+  uploadDocumentController,
+} from "../controllers/document.controller";
 const router = Router();
 
 router.get(
@@ -56,4 +63,19 @@ router.get(
   getApplicationController,
 );
 
+router.post(
+  "/applications/:applicationId/documents/:documentType",
+
+  trackRoute(
+    "/api/v1/integrations/applications/:applicationId/documents/:documentType",
+  ),
+
+  usageMiddleware,
+  apiKeyIpRateLimiter,
+  authenticateApiKey,
+  apiKeyRateLimiter,
+
+  uploadDocument,
+  uploadDocumentController,
+);
 export default router;

@@ -24,6 +24,14 @@ import {
   listCampaignsController,
   updateCampaignStatusController,
 } from "../controllers/scholarship.controller";
+
+
+
+import {
+  extractDocumentController,
+} from "../controllers/document.controller";
+
+
 const router = Router();
 
 router.post(
@@ -152,5 +160,20 @@ router.post(
   requireRole("OWNER", "ADMIN", "REVIEWER"),
 
   previewVerificationController,
+);
+
+
+router.post(
+  "/:organizationId/applications/:applicationId/documents/:documentId/extract",
+
+  trackRoute(
+    "/api/v1/organizations/:organizationId/applications/:applicationId/documents/:documentId/extract",
+  ),
+
+  authenticate,
+  requireOrganization,
+  requireRole("OWNER", "ADMIN", "REVIEWER"),
+
+  extractDocumentController,
 );
 export default router;
