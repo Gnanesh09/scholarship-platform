@@ -52,3 +52,8 @@ export type ScholarshipCampaign = Prisma.ScholarshipCampaignModel
  * 
  */
 export type ScholarshipApplication = Prisma.ScholarshipApplicationModel
+/**
+ * Model ApplicationDocument
+ * 
+ */
+export type ApplicationDocument = Prisma.ApplicationDocumentModel

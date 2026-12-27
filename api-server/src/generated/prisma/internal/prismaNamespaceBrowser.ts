@@ -57,7 +57,8 @@ export const ModelName = {
   ApiKey: 'ApiKey',
   ApiUsageEvent: 'ApiUsageEvent',
   ScholarshipCampaign: 'ScholarshipCampaign',
-  ScholarshipApplication: 'ScholarshipApplication'
+  ScholarshipApplication: 'ScholarshipApplication',
+  ApplicationDocument: 'ApplicationDocument'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -184,6 +185,23 @@ export const ScholarshipApplicationScalarFieldEnum = {
 export type ScholarshipApplicationScalarFieldEnum = (typeof ScholarshipApplicationScalarFieldEnum)[keyof typeof ScholarshipApplicationScalarFieldEnum]
 
 
+export const ApplicationDocumentScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  applicationId: 'applicationId',
+  documentType: 'documentType',
+  storageKey: 'storageKey',
+  mimeType: 'mimeType',
+  sizeBytes: 'sizeBytes',
+  sha256: 'sha256',
+  extractedData: 'extractedData',
+  extractedAt: 'extractedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type ApplicationDocumentScalarFieldEnum = (typeof ApplicationDocumentScalarFieldEnum)[keyof typeof ApplicationDocumentScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -197,6 +215,14 @@ export const JsonNullValueInput = {
 } as const
 
 export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const QueryMode = {
