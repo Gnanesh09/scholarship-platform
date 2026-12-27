@@ -1,8 +1,11 @@
 import { Router } from "express";
 import healthRoutes from "./routes/health.routes";
+import organizationRoutes from "./routes/organization.routes";
+import authRoutes from "./routes/auth.routes";
 
 const router = Router();
 
 router.use("/health", healthRoutes);
-
+router.use("/organizations", organizationRoutes);
+router.use("/auth", authRoutes);
 export default router;

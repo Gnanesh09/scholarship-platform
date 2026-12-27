@@ -44,6 +44,21 @@ app.use(
     autoLogging: {
       ignore: (req) => req.url?.split("?")[0] === "/metrics",
     },
+    serializers: {
+      req: (req) => ({
+        id: req.id,
+        method: req.method,
+        url: req.url?.split("?")[0],
+      }),
+
+      res: (res) => ({
+        statusCode: res.statusCode,
+      }),
+
+      err: (err) => ({
+        type: err.type,
+      }),
+    },
 
     customProps: (_req, res) => ({
       traceId: res.getHeader("X-Trace-ID"),
