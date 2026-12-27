@@ -1,8 +1,9 @@
-import type { Request, Response, NextFunction } from "express";
+import type { Request, Response, NextFunction, RequestHandler } from "express";
 
 import { Prisma } from "../../../generated/prisma/client";
 import { registerOrganizationSchema } from "../schemas/organization.schema";
 import { registerOrganization } from "../../../modules/organization/organization.service";
+import { getOrganizationMembers } from "../../../modules/organization/organization.service";
 
 export async function registerOrganizationController(
   req: Request,
@@ -53,3 +54,29 @@ export async function registerOrganizationController(
     next(error);
   }
 }
+
+export const getOrganizationController: RequestHandler = (_req, res) => {
+  res.status(200).json({
+    success: true,
+    data: res.locals.organization,
+    requestId: res.locals.requestId,
+  });
+};
+
+export const getMembersController: RequestHandler = async (_req, res, next) => {
+  try {
+    const organizationId = res.locals.organization.id;
+
+    const members = await getOrganizationMembers(organizationId);
+
+    res.status(200).json({
+      success: true,
+      data: members,
+      count: members.length,
+      limit: 50,
+      requestId: res.locals.requestId,
+    });
+  } catch (error) {
+    next(error);
+  }
+};

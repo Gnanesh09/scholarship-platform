@@ -61,3 +61,34 @@ export async function registerOrganization(input: RegisterOrganizationInput) {
     );
   });
 }
+
+export async function getOrganizationMembers(organizationId: string) {
+  return traceOperation("organization.getMembers", async () => {
+    const members = await prisma.organizationMember.findMany({
+      where: {
+        organizationId,
+      },
+
+      select: {
+        id: true,
+        role: true,
+        createdAt: true,
+
+        user: {
+          select: {
+            id: true,
+            name: true,
+            email: true,
+            isActive: true,
+          },
+        },
+      },
+
+      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+
+      take: 50,
+    });
+
+    return members;
+  });
+}
