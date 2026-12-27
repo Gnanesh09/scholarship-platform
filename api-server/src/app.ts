@@ -9,8 +9,12 @@ import { requestId } from "./middleware/request-id";
 import { errorHandler } from "./middleware/error-handler";
 import { registry } from "./observability/metrics";
 import { tracingMiddleware } from "./middleware/tracing.middleware";
-import { metricsMiddleware } from "./middleware/metrics.middleware";
+import { metricsMiddleware, trackRoute } from "./middleware/metrics.middleware";
 import apiRoutes from "./api";
+
+import { prisma } from "./database/client";
+import { traceOperation } from "./observability/trace-operation";
+
 const app = express();
 
 app.disable("x-powered-by");
@@ -63,6 +67,42 @@ if (env.NODE_ENV === "development") {
     }
   });
 }
+
+app.get(
+  "/ready",
+  trackRoute("/ready"),
+
+  async (req, res) => {
+    try {
+      await traceOperation("database.ping", async () => {
+        await prisma.$queryRaw`SELECT 1`;
+      });
+
+      res.status(200).json({
+        success: true,
+        status: "ready",
+        database: "connected",
+        requestId: res.locals.requestId,
+      });
+    } catch {
+      logger.warn(
+        {
+          requestId: res.locals.requestId,
+          traceId: res.locals.traceId,
+        },
+        "Database readiness check failed",
+      );
+
+      res.status(503).json({
+        success: false,
+        status: "not_ready",
+        database: "unavailable",
+        requestId: res.locals.requestId,
+      });
+    }
+  },
+);
+
 // Handle unknown routes
 app.use((req, res) => {
   res.status(404).json({

@@ -1,0 +1,72 @@
+generator client {
+    provider = "prisma-client"
+    output   = "../src/generated/prisma"
+}
+
+datasource db {
+    provider = "postgresql"
+}
+
+enum PlatformRole {
+    USER
+    SUPER_ADMIN
+}
+
+enum OrganizationRole {
+    OWNER
+    ADMIN
+    REVIEWER
+    DEVELOPER
+}
+
+enum OrganizationStatus {
+    ACTIVE
+    SUSPENDED
+}
+
+model User {
+    id           String       @id @default(uuid()) @db.Uuid
+    name         String
+    email        String       @unique
+    passwordHash String
+    platformRole PlatformRole @default(USER)
+    isActive     Boolean      @default(true)
+
+    memberships OrganizationMember[]
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@map("users")
+}
+
+model Organization {
+    id     String             @id @default(uuid()) @db.Uuid
+    name   String
+    slug   String             @unique
+    status OrganizationStatus @default(ACTIVE)
+
+    members OrganizationMember[]
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@map("organizations")
+}
+
+model OrganizationMember {
+    id             String           @id @default(uuid()) @db.Uuid
+    userId         String           @db.Uuid
+    organizationId String           @db.Uuid
+    role           OrganizationRole
+
+    user         User         @relation(fields: [userId], references: [id], onDelete: Restrict)
+    organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@unique([userId, organizationId])
+    @@index([organizationId])
+    @@map("organization_members")
+}
