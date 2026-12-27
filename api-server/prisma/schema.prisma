@@ -1,72 +1,100 @@
 generator client {
-    provider = "prisma-client"
-    output   = "../src/generated/prisma"
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
 }
 
 datasource db {
-    provider = "postgresql"
+  provider = "postgresql"
 }
 
 enum PlatformRole {
-    USER
-    SUPER_ADMIN
+  USER
+  SUPER_ADMIN
 }
 
 enum OrganizationRole {
-    OWNER
-    ADMIN
-    REVIEWER
-    DEVELOPER
+  OWNER
+  ADMIN
+  REVIEWER
+  DEVELOPER
 }
 
 enum OrganizationStatus {
-    ACTIVE
-    SUSPENDED
+  ACTIVE
+  SUSPENDED
+}
+
+model ApiKey {
+  id             String  @id @default(uuid()) @db.Uuid
+  organizationId String  @db.Uuid
+  createdById    String  @db.Uuid
+  revokedById    String? @db.Uuid
+
+  name    String
+  prefix  String
+  keyHash String @unique
+
+  expiresAt  DateTime
+  lastUsedAt DateTime?
+  revokedAt  DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  createdBy    User         @relation("ApiKeyCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  revokedBy    User?        @relation("ApiKeyRevoker", fields: [revokedById], references: [id], onDelete: Restrict)
+
+  @@index([organizationId, createdAt])
+  @@map("api_keys")
 }
 
 model User {
-    id           String       @id @default(uuid()) @db.Uuid
-    name         String
-    email        String       @unique
-    passwordHash String
-    platformRole PlatformRole @default(USER)
-    isActive     Boolean      @default(true)
+  createdApiKeys ApiKey[]     @relation("ApiKeyCreator")
+  revokedApiKeys ApiKey[]     @relation("ApiKeyRevoker")
+  id             String       @id @default(uuid()) @db.Uuid
+  name           String
+  email          String       @unique
+  passwordHash   String
+  platformRole   PlatformRole @default(USER)
+  isActive       Boolean      @default(true)
 
-    memberships OrganizationMember[]
+  memberships OrganizationMember[]
 
-    createdAt DateTime @default(now())
-    updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-    @@map("users")
+  @@map("users")
 }
 
 model Organization {
-    id     String             @id @default(uuid()) @db.Uuid
-    name   String
-    slug   String             @unique
-    status OrganizationStatus @default(ACTIVE)
+  apiKeys ApiKey[]
+  id      String             @id @default(uuid()) @db.Uuid
+  name    String
+  slug    String             @unique
+  status  OrganizationStatus @default(ACTIVE)
 
-    members OrganizationMember[]
+  members OrganizationMember[]
 
-    createdAt DateTime @default(now())
-    updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-    @@map("organizations")
+  @@map("organizations")
 }
 
 model OrganizationMember {
-    id             String           @id @default(uuid()) @db.Uuid
-    userId         String           @db.Uuid
-    organizationId String           @db.Uuid
-    role           OrganizationRole
+  id             String           @id @default(uuid()) @db.Uuid
+  userId         String           @db.Uuid
+  organizationId String           @db.Uuid
+  role           OrganizationRole
 
-    user         User         @relation(fields: [userId], references: [id], onDelete: Restrict)
-    organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Restrict)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
 
-    createdAt DateTime @default(now())
-    updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-    @@unique([userId, organizationId])
-    @@index([organizationId])
-    @@map("organization_members")
+  @@unique([userId, organizationId])
+  @@index([organizationId])
+  @@map("organization_members")
 }
