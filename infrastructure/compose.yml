@@ -1,0 +1,109 @@
+name: scholarship-platform
+
+services:
+  tempo:
+    image: grafana/tempo:3.1.2
+    restart: unless-stopped
+
+    command:
+      - "-target=all"
+      - "-config.file=/etc/tempo.yml"
+
+    ports:
+      - "127.0.0.1:3200:3200"
+
+    volumes:
+      - ./tempo/tempo.yml:/etc/tempo.yml:ro
+      - tempo_data:/var/tempo
+
+    networks:
+      - monitoring
+  prometheus:
+    image: prom/prometheus:v3.13.7
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:9090:9090"
+
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+
+    networks:
+      - monitoring
+
+  grafana:
+    image: grafana/grafana:13.4.1
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:3001:3000"
+
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+
+    depends_on:
+      - prometheus
+      - loki
+
+    networks:
+      - monitoring
+
+  loki:
+    image: grafana/loki:3.7.0
+    restart: unless-stopped
+
+    command:
+      - "-config.file=/etc/loki/loki.yml"
+
+    ports:
+      - "127.0.0.1:3100:3100"
+
+    volumes:
+      - ./loki/loki.yml:/etc/loki/loki.yml:ro
+      - loki_data:/loki
+
+    networks:
+      - monitoring
+
+  alloy:
+    image: grafana/alloy:v1.21.1
+    restart: unless-stopped
+
+    command:
+      - run
+      - --server.http.listen-addr=0.0.0.0:12345
+      - --storage.path=/var/lib/alloy/data
+      - /etc/alloy/config.alloy
+
+    ports:
+      - "127.0.0.1:12345:12345"
+      - "127.0.0.1:4318:4318"
+
+    volumes:
+      - ./alloy/config.alloy:/etc/alloy/config.alloy:ro
+      - ../api-server/logs:/var/log/scholarship:ro
+      - alloy_data:/var/lib/alloy/data
+
+    depends_on:
+      - loki
+
+    networks:
+      - monitoring
+
+volumes:
+  prometheus_data:
+  grafana_data:
+  loki_data:
+  alloy_data:
+  tempo_data:
+
+networks:
+  monitoring:
+    driver: bridge

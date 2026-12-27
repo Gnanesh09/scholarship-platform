@@ -8,13 +8,12 @@ import { logger } from "./config/logger";
 import { requestId } from "./middleware/request-id";
 import { errorHandler } from "./middleware/error-handler";
 import { registry } from "./observability/metrics";
-
+import { tracingMiddleware } from "./middleware/tracing.middleware";
 import { metricsMiddleware } from "./middleware/metrics.middleware";
 import apiRoutes from "./api";
 const app = express();
 
 app.disable("x-powered-by");
-app.use(metricsMiddleware);
 
 app.use(helmet());
 
@@ -27,6 +26,8 @@ if (env.NODE_ENV === "development") {
 }
 
 app.use(requestId);
+app.use(metricsMiddleware);
+app.use(tracingMiddleware);
 
 app.use(
   pinoHttp({
@@ -35,6 +36,14 @@ app.use(
     genReqId: (_req, res) => {
       return String(res.getHeader("X-Request-ID"));
     },
+
+    autoLogging: {
+      ignore: (req) => req.url?.split("?")[0] === "/metrics",
+    },
+
+    customProps: (_req, res) => ({
+      traceId: res.getHeader("X-Trace-ID"),
+    }),
   }),
 );
 
