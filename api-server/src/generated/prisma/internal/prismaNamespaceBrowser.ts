@@ -51,10 +51,13 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-  ApiKey: 'ApiKey',
   User: 'User',
   Organization: 'Organization',
-  OrganizationMember: 'OrganizationMember'
+  OrganizationMember: 'OrganizationMember',
+  ApiKey: 'ApiKey',
+  ApiUsageEvent: 'ApiUsageEvent',
+  ScholarshipCampaign: 'ScholarshipCampaign',
+  ScholarshipApplication: 'ScholarshipApplication'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -71,24 +74,6 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 } as const)
 
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
-
-
-export const ApiKeyScalarFieldEnum = {
-  id: 'id',
-  organizationId: 'organizationId',
-  createdById: 'createdById',
-  revokedById: 'revokedById',
-  name: 'name',
-  prefix: 'prefix',
-  keyHash: 'keyHash',
-  expiresAt: 'expiresAt',
-  lastUsedAt: 'lastUsedAt',
-  revokedAt: 'revokedAt',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type ApiKeyScalarFieldEnum = (typeof ApiKeyScalarFieldEnum)[keyof typeof ApiKeyScalarFieldEnum]
 
 
 export const UserScalarFieldEnum = {
@@ -129,12 +114,89 @@ export const OrganizationMemberScalarFieldEnum = {
 export type OrganizationMemberScalarFieldEnum = (typeof OrganizationMemberScalarFieldEnum)[keyof typeof OrganizationMemberScalarFieldEnum]
 
 
+export const ApiKeyScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  createdById: 'createdById',
+  revokedById: 'revokedById',
+  name: 'name',
+  prefix: 'prefix',
+  keyHash: 'keyHash',
+  expiresAt: 'expiresAt',
+  lastUsedAt: 'lastUsedAt',
+  revokedAt: 'revokedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ApiKeyScalarFieldEnum = (typeof ApiKeyScalarFieldEnum)[keyof typeof ApiKeyScalarFieldEnum]
+
+
+export const ApiUsageEventScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  apiKeyId: 'apiKeyId',
+  requestId: 'requestId',
+  traceId: 'traceId',
+  method: 'method',
+  route: 'route',
+  statusCode: 'statusCode',
+  durationMs: 'durationMs',
+  createdAt: 'createdAt'
+} as const
+
+export type ApiUsageEventScalarFieldEnum = (typeof ApiUsageEventScalarFieldEnum)[keyof typeof ApiUsageEventScalarFieldEnum]
+
+
+export const ScholarshipCampaignScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  createdById: 'createdById',
+  title: 'title',
+  description: 'description',
+  budgetPaise: 'budgetPaise',
+  currency: 'currency',
+  eligibilityRules: 'eligibilityRules',
+  requiredDocuments: 'requiredDocuments',
+  status: 'status',
+  opensAt: 'opensAt',
+  closesAt: 'closesAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ScholarshipCampaignScalarFieldEnum = (typeof ScholarshipCampaignScalarFieldEnum)[keyof typeof ScholarshipCampaignScalarFieldEnum]
+
+
+export const ScholarshipApplicationScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  campaignId: 'campaignId',
+  applicantName: 'applicantName',
+  applicantEmail: 'applicantEmail',
+  applicationData: 'applicationData',
+  status: 'status',
+  submittedAt: 'submittedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ScholarshipApplicationScalarFieldEnum = (typeof ScholarshipApplicationScalarFieldEnum)[keyof typeof ScholarshipApplicationScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -151,4 +213,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

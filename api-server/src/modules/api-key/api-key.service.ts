@@ -1,6 +1,6 @@
 import { prisma } from "../../database/client";
 import { traceOperation } from "../../observability/trace-operation";
-import { generateApiKey } from "./api-key.utils";
+import { generateApiKey, hashApiKey } from "./api-key.utils";
 
 const API_KEY_EXPIRY_DAYS = 90;
 
@@ -102,5 +102,81 @@ export async function revokeApiKey(
     });
 
     return existing !== null;
+  });
+}
+
+export async function verifyApiKey(rawApiKey: string) {
+  return traceOperation("apiKey.verify", async () => {
+    const keyHash = hashApiKey(rawApiKey);
+
+    const key = await prisma.apiKey.findUnique({
+      where: {
+        keyHash,
+      },
+
+      select: {
+        id: true,
+        organizationId: true,
+        expiresAt: true,
+        revokedAt: true,
+        lastUsedAt: true,
+
+        organization: {
+          select: {
+            id: true,
+            status: true,
+          },
+        },
+      },
+    });
+
+    if (!key) {
+      return null;
+    }
+
+    const now = new Date();
+
+    // Revoked API key
+    if (key.revokedAt !== null) {
+      return null;
+    }
+
+    // Expired API key
+    if (key.expiresAt <= now) {
+      return null;
+    }
+
+    // Suspended organization
+    if (key.organization.status !== "ACTIVE") {
+      return null;
+    }
+
+    const cutoff = new Date(Date.now() - 60_000);
+
+    // Avoid unnecessary database writes.
+    if (!key.lastUsedAt || key.lastUsedAt < cutoff) {
+      await traceOperation("apiKey.updateLastUsed", async () => {
+        await prisma.apiKey.updateMany({
+          where: {
+            id: key.id,
+            organizationId: key.organizationId,
+            revokedAt: null,
+            expiresAt: {
+              gt: now,
+            },
+            OR: [{ lastUsedAt: null }, { lastUsedAt: { lt: cutoff } }],
+          },
+
+          data: {
+            lastUsedAt: now,
+          },
+        });
+      });
+    }
+
+    return {
+      apiKeyId: key.id,
+      organizationId: key.organizationId,
+    };
   });
 }

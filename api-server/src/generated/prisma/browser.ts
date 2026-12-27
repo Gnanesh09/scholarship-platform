@@ -18,11 +18,6 @@ export { Prisma }
 export * as $Enums from './enums.ts'
 export * from './enums.ts';
 /**
- * Model ApiKey
- * 
- */
-export type ApiKey = Prisma.ApiKeyModel
-/**
  * Model User
  * 
  */
@@ -37,3 +32,23 @@ export type Organization = Prisma.OrganizationModel
  * 
  */
 export type OrganizationMember = Prisma.OrganizationMemberModel
+/**
+ * Model ApiKey
+ * 
+ */
+export type ApiKey = Prisma.ApiKeyModel
+/**
+ * Model ApiUsageEvent
+ * 
+ */
+export type ApiUsageEvent = Prisma.ApiUsageEventModel
+/**
+ * Model ScholarshipCampaign
+ * 
+ */
+export type ScholarshipCampaign = Prisma.ScholarshipCampaignModel
+/**
+ * Model ScholarshipApplication
+ * 
+ */
+export type ScholarshipApplication = Prisma.ScholarshipApplicationModel

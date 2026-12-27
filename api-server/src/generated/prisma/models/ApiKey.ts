@@ -241,6 +241,7 @@ export type ApiKeyWhereInput = {
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   revokedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  usageEvents?: Prisma.ApiUsageEventListRelationFilter
 }
 
 export type ApiKeyOrderByWithRelationInput = {
@@ -259,11 +260,13 @@ export type ApiKeyOrderByWithRelationInput = {
   organization?: Prisma.OrganizationOrderByWithRelationInput
   createdBy?: Prisma.UserOrderByWithRelationInput
   revokedBy?: Prisma.UserOrderByWithRelationInput
+  usageEvents?: Prisma.ApiUsageEventOrderByRelationAggregateInput
 }
 
 export type ApiKeyWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   keyHash?: string
+  id_organizationId?: Prisma.ApiKeyIdOrganizationIdCompoundUniqueInput
   AND?: Prisma.ApiKeyWhereInput | Prisma.ApiKeyWhereInput[]
   OR?: Prisma.ApiKeyWhereInput[]
   NOT?: Prisma.ApiKeyWhereInput | Prisma.ApiKeyWhereInput[]
@@ -280,7 +283,8 @@ export type ApiKeyWhereUniqueInput = Prisma.AtLeast<{
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   revokedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
-}, "id" | "keyHash">
+  usageEvents?: Prisma.ApiUsageEventListRelationFilter
+}, "id" | "keyHash" | "id_organizationId">
 
 export type ApiKeyOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -331,6 +335,7 @@ export type ApiKeyCreateInput = {
   organization: Prisma.OrganizationCreateNestedOneWithoutApiKeysInput
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedApiKeysInput
   revokedBy?: Prisma.UserCreateNestedOneWithoutRevokedApiKeysInput
+  usageEvents?: Prisma.ApiUsageEventCreateNestedManyWithoutApiKeyInput
 }
 
 export type ApiKeyUncheckedCreateInput = {
@@ -346,6 +351,7 @@ export type ApiKeyUncheckedCreateInput = {
   revokedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  usageEvents?: Prisma.ApiUsageEventUncheckedCreateNestedManyWithoutApiKeyInput
 }
 
 export type ApiKeyUpdateInput = {
@@ -361,6 +367,7 @@ export type ApiKeyUpdateInput = {
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutApiKeysNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedApiKeysNestedInput
   revokedBy?: Prisma.UserUpdateOneWithoutRevokedApiKeysNestedInput
+  usageEvents?: Prisma.ApiUsageEventUpdateManyWithoutApiKeyNestedInput
 }
 
 export type ApiKeyUncheckedUpdateInput = {
@@ -376,6 +383,7 @@ export type ApiKeyUncheckedUpdateInput = {
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usageEvents?: Prisma.ApiUsageEventUncheckedUpdateManyWithoutApiKeyNestedInput
 }
 
 export type ApiKeyCreateManyInput = {
@@ -418,6 +426,21 @@ export type ApiKeyUncheckedUpdateManyInput = {
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ApiKeyListRelationFilter = {
+  every?: Prisma.ApiKeyWhereInput
+  some?: Prisma.ApiKeyWhereInput
+  none?: Prisma.ApiKeyWhereInput
+}
+
+export type ApiKeyOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
+export type ApiKeyIdOrganizationIdCompoundUniqueInput = {
+  id: string
+  organizationId: string
 }
 
 export type ApiKeyCountOrderByAggregateInput = {
@@ -465,30 +488,9 @@ export type ApiKeyMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
-export type ApiKeyListRelationFilter = {
-  every?: Prisma.ApiKeyWhereInput
-  some?: Prisma.ApiKeyWhereInput
-  none?: Prisma.ApiKeyWhereInput
-}
-
-export type ApiKeyOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
-}
-
-export type StringFieldUpdateOperationsInput = {
-  set?: string
-}
-
-export type DateTimeFieldUpdateOperationsInput = {
-  set?: Date | string
-}
-
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
+export type ApiKeyScalarRelationFilter = {
+  is?: Prisma.ApiKeyWhereInput
+  isNot?: Prisma.ApiKeyWhereInput
 }
 
 export type ApiKeyCreateNestedManyWithoutCreatedByInput = {
@@ -617,6 +619,28 @@ export type ApiKeyUncheckedUpdateManyWithoutOrganizationNestedInput = {
   deleteMany?: Prisma.ApiKeyScalarWhereInput | Prisma.ApiKeyScalarWhereInput[]
 }
 
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
+}
+
+export type ApiKeyCreateNestedOneWithoutUsageEventsInput = {
+  create?: Prisma.XOR<Prisma.ApiKeyCreateWithoutUsageEventsInput, Prisma.ApiKeyUncheckedCreateWithoutUsageEventsInput>
+  connectOrCreate?: Prisma.ApiKeyCreateOrConnectWithoutUsageEventsInput
+  connect?: Prisma.ApiKeyWhereUniqueInput
+}
+
+export type ApiKeyUpdateOneRequiredWithoutUsageEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.ApiKeyCreateWithoutUsageEventsInput, Prisma.ApiKeyUncheckedCreateWithoutUsageEventsInput>
+  connectOrCreate?: Prisma.ApiKeyCreateOrConnectWithoutUsageEventsInput
+  upsert?: Prisma.ApiKeyUpsertWithoutUsageEventsInput
+  connect?: Prisma.ApiKeyWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ApiKeyUpdateToOneWithWhereWithoutUsageEventsInput, Prisma.ApiKeyUpdateWithoutUsageEventsInput>, Prisma.ApiKeyUncheckedUpdateWithoutUsageEventsInput>
+}
+
 export type ApiKeyCreateWithoutCreatedByInput = {
   id?: string
   name: string
@@ -629,6 +653,7 @@ export type ApiKeyCreateWithoutCreatedByInput = {
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutApiKeysInput
   revokedBy?: Prisma.UserCreateNestedOneWithoutRevokedApiKeysInput
+  usageEvents?: Prisma.ApiUsageEventCreateNestedManyWithoutApiKeyInput
 }
 
 export type ApiKeyUncheckedCreateWithoutCreatedByInput = {
@@ -643,6 +668,7 @@ export type ApiKeyUncheckedCreateWithoutCreatedByInput = {
   revokedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  usageEvents?: Prisma.ApiUsageEventUncheckedCreateNestedManyWithoutApiKeyInput
 }
 
 export type ApiKeyCreateOrConnectWithoutCreatedByInput = {
@@ -667,6 +693,7 @@ export type ApiKeyCreateWithoutRevokedByInput = {
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutApiKeysInput
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedApiKeysInput
+  usageEvents?: Prisma.ApiUsageEventCreateNestedManyWithoutApiKeyInput
 }
 
 export type ApiKeyUncheckedCreateWithoutRevokedByInput = {
@@ -681,6 +708,7 @@ export type ApiKeyUncheckedCreateWithoutRevokedByInput = {
   revokedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  usageEvents?: Prisma.ApiUsageEventUncheckedCreateNestedManyWithoutApiKeyInput
 }
 
 export type ApiKeyCreateOrConnectWithoutRevokedByInput = {
@@ -755,6 +783,7 @@ export type ApiKeyCreateWithoutOrganizationInput = {
   updatedAt?: Date | string
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedApiKeysInput
   revokedBy?: Prisma.UserCreateNestedOneWithoutRevokedApiKeysInput
+  usageEvents?: Prisma.ApiUsageEventCreateNestedManyWithoutApiKeyInput
 }
 
 export type ApiKeyUncheckedCreateWithoutOrganizationInput = {
@@ -769,6 +798,7 @@ export type ApiKeyUncheckedCreateWithoutOrganizationInput = {
   revokedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  usageEvents?: Prisma.ApiUsageEventUncheckedCreateNestedManyWithoutApiKeyInput
 }
 
 export type ApiKeyCreateOrConnectWithoutOrganizationInput = {
@@ -795,6 +825,82 @@ export type ApiKeyUpdateWithWhereUniqueWithoutOrganizationInput = {
 export type ApiKeyUpdateManyWithWhereWithoutOrganizationInput = {
   where: Prisma.ApiKeyScalarWhereInput
   data: Prisma.XOR<Prisma.ApiKeyUpdateManyMutationInput, Prisma.ApiKeyUncheckedUpdateManyWithoutOrganizationInput>
+}
+
+export type ApiKeyCreateWithoutUsageEventsInput = {
+  id?: string
+  name: string
+  prefix: string
+  keyHash: string
+  expiresAt: Date | string
+  lastUsedAt?: Date | string | null
+  revokedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutApiKeysInput
+  createdBy: Prisma.UserCreateNestedOneWithoutCreatedApiKeysInput
+  revokedBy?: Prisma.UserCreateNestedOneWithoutRevokedApiKeysInput
+}
+
+export type ApiKeyUncheckedCreateWithoutUsageEventsInput = {
+  id?: string
+  organizationId: string
+  createdById: string
+  revokedById?: string | null
+  name: string
+  prefix: string
+  keyHash: string
+  expiresAt: Date | string
+  lastUsedAt?: Date | string | null
+  revokedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ApiKeyCreateOrConnectWithoutUsageEventsInput = {
+  where: Prisma.ApiKeyWhereUniqueInput
+  create: Prisma.XOR<Prisma.ApiKeyCreateWithoutUsageEventsInput, Prisma.ApiKeyUncheckedCreateWithoutUsageEventsInput>
+}
+
+export type ApiKeyUpsertWithoutUsageEventsInput = {
+  update: Prisma.XOR<Prisma.ApiKeyUpdateWithoutUsageEventsInput, Prisma.ApiKeyUncheckedUpdateWithoutUsageEventsInput>
+  create: Prisma.XOR<Prisma.ApiKeyCreateWithoutUsageEventsInput, Prisma.ApiKeyUncheckedCreateWithoutUsageEventsInput>
+  where?: Prisma.ApiKeyWhereInput
+}
+
+export type ApiKeyUpdateToOneWithWhereWithoutUsageEventsInput = {
+  where?: Prisma.ApiKeyWhereInput
+  data: Prisma.XOR<Prisma.ApiKeyUpdateWithoutUsageEventsInput, Prisma.ApiKeyUncheckedUpdateWithoutUsageEventsInput>
+}
+
+export type ApiKeyUpdateWithoutUsageEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  prefix?: Prisma.StringFieldUpdateOperationsInput | string
+  keyHash?: Prisma.StringFieldUpdateOperationsInput | string
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutApiKeysNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedApiKeysNestedInput
+  revokedBy?: Prisma.UserUpdateOneWithoutRevokedApiKeysNestedInput
+}
+
+export type ApiKeyUncheckedUpdateWithoutUsageEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  revokedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  prefix?: Prisma.StringFieldUpdateOperationsInput | string
+  keyHash?: Prisma.StringFieldUpdateOperationsInput | string
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ApiKeyCreateManyCreatedByInput = {
@@ -837,6 +943,7 @@ export type ApiKeyUpdateWithoutCreatedByInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutApiKeysNestedInput
   revokedBy?: Prisma.UserUpdateOneWithoutRevokedApiKeysNestedInput
+  usageEvents?: Prisma.ApiUsageEventUpdateManyWithoutApiKeyNestedInput
 }
 
 export type ApiKeyUncheckedUpdateWithoutCreatedByInput = {
@@ -851,6 +958,7 @@ export type ApiKeyUncheckedUpdateWithoutCreatedByInput = {
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usageEvents?: Prisma.ApiUsageEventUncheckedUpdateManyWithoutApiKeyNestedInput
 }
 
 export type ApiKeyUncheckedUpdateManyWithoutCreatedByInput = {
@@ -879,6 +987,7 @@ export type ApiKeyUpdateWithoutRevokedByInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutApiKeysNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedApiKeysNestedInput
+  usageEvents?: Prisma.ApiUsageEventUpdateManyWithoutApiKeyNestedInput
 }
 
 export type ApiKeyUncheckedUpdateWithoutRevokedByInput = {
@@ -893,6 +1002,7 @@ export type ApiKeyUncheckedUpdateWithoutRevokedByInput = {
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usageEvents?: Prisma.ApiUsageEventUncheckedUpdateManyWithoutApiKeyNestedInput
 }
 
 export type ApiKeyUncheckedUpdateManyWithoutRevokedByInput = {
@@ -935,6 +1045,7 @@ export type ApiKeyUpdateWithoutOrganizationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedApiKeysNestedInput
   revokedBy?: Prisma.UserUpdateOneWithoutRevokedApiKeysNestedInput
+  usageEvents?: Prisma.ApiUsageEventUpdateManyWithoutApiKeyNestedInput
 }
 
 export type ApiKeyUncheckedUpdateWithoutOrganizationInput = {
@@ -949,6 +1060,7 @@ export type ApiKeyUncheckedUpdateWithoutOrganizationInput = {
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usageEvents?: Prisma.ApiUsageEventUncheckedUpdateManyWithoutApiKeyNestedInput
 }
 
 export type ApiKeyUncheckedUpdateManyWithoutOrganizationInput = {
@@ -965,6 +1077,35 @@ export type ApiKeyUncheckedUpdateManyWithoutOrganizationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+
+/**
+ * Count Type ApiKeyCountOutputType
+ */
+
+export type ApiKeyCountOutputType = {
+  usageEvents: number
+}
+
+export type ApiKeyCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  usageEvents?: boolean | ApiKeyCountOutputTypeCountUsageEventsArgs
+}
+
+/**
+ * ApiKeyCountOutputType without action
+ */
+export type ApiKeyCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ApiKeyCountOutputType
+   */
+  select?: Prisma.ApiKeyCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ApiKeyCountOutputType without action
+ */
+export type ApiKeyCountOutputTypeCountUsageEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ApiUsageEventWhereInput
+}
 
 
 export type ApiKeySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -983,6 +1124,8 @@ export type ApiKeySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   revokedBy?: boolean | Prisma.ApiKey$revokedByArgs<ExtArgs>
+  usageEvents?: boolean | Prisma.ApiKey$usageEventsArgs<ExtArgs>
+  _count?: boolean | Prisma.ApiKeyCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["apiKey"]>
 
 export type ApiKeySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1041,6 +1184,8 @@ export type ApiKeyInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   revokedBy?: boolean | Prisma.ApiKey$revokedByArgs<ExtArgs>
+  usageEvents?: boolean | Prisma.ApiKey$usageEventsArgs<ExtArgs>
+  _count?: boolean | Prisma.ApiKeyCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ApiKeyIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -1059,6 +1204,7 @@ export type $ApiKeyPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     organization: Prisma.$OrganizationPayload<ExtArgs>
     createdBy: Prisma.$UserPayload<ExtArgs>
     revokedBy: Prisma.$UserPayload<ExtArgs> | null
+    usageEvents: Prisma.$ApiUsageEventPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1470,6 +1616,7 @@ export interface Prisma__ApiKeyClient<T, Null = never, ExtArgs extends runtime.T
   organization<T extends Prisma.OrganizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationDefaultArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   createdBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   revokedBy<T extends Prisma.ApiKey$revokedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ApiKey$revokedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  usageEvents<T extends Prisma.ApiKey$usageEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ApiKey$usageEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApiUsageEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1928,6 +2075,30 @@ export type ApiKey$revokedByArgs<ExtArgs extends runtime.Types.Extensions.Intern
    */
   include?: Prisma.UserInclude<ExtArgs> | null
   where?: Prisma.UserWhereInput
+}
+
+/**
+ * ApiKey.usageEvents
+ */
+export type ApiKey$usageEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ApiUsageEvent
+   */
+  select?: Prisma.ApiUsageEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ApiUsageEvent
+   */
+  omit?: Prisma.ApiUsageEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ApiUsageEventInclude<ExtArgs> | null
+  where?: Prisma.ApiUsageEventWhereInput
+  orderBy?: Prisma.ApiUsageEventOrderByWithRelationInput | Prisma.ApiUsageEventOrderByWithRelationInput[]
+  cursor?: Prisma.ApiUsageEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ApiUsageEventScalarFieldEnum | Prisma.ApiUsageEventScalarFieldEnum[]
 }
 
 /**

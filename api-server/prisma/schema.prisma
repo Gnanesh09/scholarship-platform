@@ -24,42 +24,36 @@ enum OrganizationStatus {
   SUSPENDED
 }
 
-model ApiKey {
-  id             String  @id @default(uuid()) @db.Uuid
-  organizationId String  @db.Uuid
-  createdById    String  @db.Uuid
-  revokedById    String? @db.Uuid
+enum CampaignStatus {
+  DRAFT
+  OPEN
+  CLOSED
+  COMPLETED
+  CANCELLED
+}
 
-  name    String
-  prefix  String
-  keyHash String @unique
-
-  expiresAt  DateTime
-  lastUsedAt DateTime?
-  revokedAt  DateTime?
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
-  createdBy    User         @relation("ApiKeyCreator", fields: [createdById], references: [id], onDelete: Restrict)
-  revokedBy    User?        @relation("ApiKeyRevoker", fields: [revokedById], references: [id], onDelete: Restrict)
-
-  @@index([organizationId, createdAt])
-  @@map("api_keys")
+enum ApplicationStatus {
+  SUBMITTED
+  VERIFYING
+  REVIEW_REQUIRED
+  NEEDS_INFORMATION
+  APPROVED
+  REJECTED
+  WITHDRAWN
 }
 
 model User {
-  createdApiKeys ApiKey[]     @relation("ApiKeyCreator")
-  revokedApiKeys ApiKey[]     @relation("ApiKeyRevoker")
-  id             String       @id @default(uuid()) @db.Uuid
-  name           String
-  email          String       @unique
-  passwordHash   String
-  platformRole   PlatformRole @default(USER)
-  isActive       Boolean      @default(true)
+  id           String       @id @default(uuid()) @db.Uuid
+  name         String
+  email        String       @unique
+  passwordHash String
+  platformRole PlatformRole @default(USER)
+  isActive     Boolean      @default(true)
 
-  memberships OrganizationMember[]
+  memberships    OrganizationMember[]
+  createdApiKeys ApiKey[]              @relation("ApiKeyCreator")
+  revokedApiKeys ApiKey[]              @relation("ApiKeyRevoker")
+  campaigns      ScholarshipCampaign[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -68,13 +62,14 @@ model User {
 }
 
 model Organization {
-  apiKeys ApiKey[]
-  id      String             @id @default(uuid()) @db.Uuid
-  name    String
-  slug    String             @unique
-  status  OrganizationStatus @default(ACTIVE)
+  id     String             @id @default(uuid()) @db.Uuid
+  name   String
+  slug   String             @unique
+  status OrganizationStatus @default(ACTIVE)
 
-  members OrganizationMember[]
+  members   OrganizationMember[]
+  apiKeys   ApiKey[]
+  campaigns ScholarshipCampaign[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -97,4 +92,107 @@ model OrganizationMember {
   @@unique([userId, organizationId])
   @@index([organizationId])
   @@map("organization_members")
+}
+
+model ApiKey {
+  id             String  @id @default(uuid()) @db.Uuid
+  organizationId String  @db.Uuid
+  createdById    String  @db.Uuid
+  revokedById    String? @db.Uuid
+
+  name    String
+  prefix  String
+  keyHash String @unique
+
+  expiresAt  DateTime
+  lastUsedAt DateTime?
+  revokedAt  DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  organization Organization    @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  createdBy    User            @relation("ApiKeyCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  revokedBy    User?           @relation("ApiKeyRevoker", fields: [revokedById], references: [id], onDelete: Restrict)
+  usageEvents  ApiUsageEvent[]
+
+  @@unique([id, organizationId])
+  @@index([organizationId, createdAt])
+  @@map("api_keys")
+}
+
+model ApiUsageEvent {
+  id             String @id @default(uuid()) @db.Uuid
+  organizationId String @db.Uuid
+  apiKeyId       String @db.Uuid
+
+  requestId  String?
+  traceId    String?
+  method     String
+  route      String
+  statusCode Int
+  durationMs Int
+
+  createdAt DateTime @default(now())
+
+  apiKey ApiKey @relation(fields: [apiKeyId, organizationId], references: [id, organizationId], onDelete: Restrict)
+
+  @@index([organizationId, createdAt])
+  @@index([apiKeyId, createdAt])
+  @@map("api_usage_events")
+}
+
+model ScholarshipCampaign {
+  id             String @id @default(uuid()) @db.Uuid
+  organizationId String @db.Uuid
+  createdById    String @db.Uuid
+
+  title       String
+  description String
+
+  budgetPaise BigInt
+  currency    String @default("INR")
+
+  eligibilityRules  Json
+  requiredDocuments String[] @default([])
+
+  status CampaignStatus @default(DRAFT)
+
+  opensAt  DateTime
+  closesAt DateTime
+
+  organization Organization             @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  createdBy    User                     @relation(fields: [createdById], references: [id], onDelete: Restrict)
+  applications ScholarshipApplication[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([id, organizationId])
+  @@index([organizationId, status])
+  @@index([organizationId, createdAt])
+  @@map("scholarship_campaigns")
+}
+
+model ScholarshipApplication {
+  id             String @id @default(uuid()) @db.Uuid
+  organizationId String @db.Uuid
+  campaignId     String @db.Uuid
+
+  applicantName  String
+  applicantEmail String
+
+  applicationData Json
+
+  status ApplicationStatus @default(SUBMITTED)
+
+  campaign ScholarshipCampaign @relation(fields: [campaignId, organizationId], references: [id, organizationId], onDelete: Restrict)
+
+  submittedAt DateTime @default(now())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([organizationId, status])
+  @@index([campaignId, createdAt])
+  @@map("scholarship_applications")
 }
