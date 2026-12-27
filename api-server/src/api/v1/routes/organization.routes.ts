@@ -16,6 +16,12 @@ import {
   revokeApiKeyController,
 } from "../controllers/api-key.controller";
 
+import { getUsageController } from "../controllers/usage.controller";
+import {
+  createCampaignController,
+  listCampaignsController,
+  updateCampaignStatusController,
+} from "../controllers/scholarship.controller";
 const router = Router();
 
 router.post(
@@ -83,4 +89,52 @@ router.post(
   revokeApiKeyController,
 );
 
+router.get(
+  "/:organizationId/usage",
+
+  trackRoute("/api/v1/organizations/:organizationId/usage"),
+
+  authenticate,
+  requireOrganization,
+  requireRole("OWNER", "ADMIN", "DEVELOPER"),
+
+  getUsageController,
+);
+
+router.post(
+  "/:organizationId/campaigns",
+
+  trackRoute("/api/v1/organizations/:organizationId/campaigns"),
+
+  authenticate,
+  requireOrganization,
+  requireRole("OWNER", "ADMIN"),
+
+  createCampaignController,
+);
+
+router.get(
+  "/:organizationId/campaigns",
+
+  trackRoute("/api/v1/organizations/:organizationId/campaigns"),
+
+  authenticate,
+  requireOrganization,
+
+  listCampaignsController,
+);
+
+router.patch(
+  "/:organizationId/campaigns/:campaignId/status",
+
+  trackRoute(
+    "/api/v1/organizations/:organizationId/campaigns/:campaignId/status",
+  ),
+
+  authenticate,
+  requireOrganization,
+  requireRole("OWNER", "ADMIN"),
+
+  updateCampaignStatusController,
+);
 export default router;
