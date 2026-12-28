@@ -20,7 +20,11 @@ import {
   listApiKeysController,
   revokeApiKeyController,
 } from "../controllers/api-key.controller";
-
+import {
+  addMemberController,
+  updateMemberController,
+  removeMemberController,
+} from "../controllers/member.controller";
 import { getUsageController } from "../controllers/usage.controller";
 import {
   createCampaignController,
@@ -286,6 +290,33 @@ router.get(
   requireRole("OWNER", "ADMIN"),
 
   getCampaignBudgetController,
+);
+
+router.post(
+  "/:organizationId/members",
+  trackRoute("/api/v1/organizations/:organizationId/members"),
+  authenticate,
+  requireOrganization,
+  requireRole("OWNER"),
+  addMemberController,
+);
+
+router.patch(
+  "/:organizationId/members/:memberId",
+  trackRoute("/api/v1/organizations/:organizationId/members/:memberId"),
+  authenticate,
+  requireOrganization,
+  requireRole("OWNER"),
+  updateMemberController,
+);
+
+router.delete(
+  "/:organizationId/members/:memberId",
+  trackRoute("/api/v1/organizations/:organizationId/members/:memberId"),
+  authenticate,
+  requireOrganization,
+  requireRole("OWNER"),
+  removeMemberController,
 );
 
 export default router;

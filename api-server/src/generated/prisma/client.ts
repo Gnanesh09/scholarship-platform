@@ -91,3 +91,13 @@ export type ScholarshipApplication = Prisma.ScholarshipApplicationModel
  * 
  */
 export type ApplicationDocument = Prisma.ApplicationDocumentModel
+/**
+ * Model Notification
+ * 
+ */
+export type Notification = Prisma.NotificationModel
+/**
+ * Model Disbursement
+ * 
+ */
+export type Disbursement = Prisma.DisbursementModel

@@ -20,15 +20,17 @@ const app = express();
 app.disable("x-powered-by");
 
 app.use(helmet());
-
 if (env.NODE_ENV === "development") {
   app.use(
     cors({
-      origin: "http://localhost:3001",
+      origin: ["http://localhost:3001", "http://localhost:3002"],
+
+      allowedHeaders: ["Content-Type", "Authorization", "X-Request-ID"],
+
+      exposedHeaders: ["X-Request-ID", "X-Trace-ID"],
     }),
   );
 }
-
 app.use(requestId);
 app.use(metricsMiddleware);
 app.use(tracingMiddleware);

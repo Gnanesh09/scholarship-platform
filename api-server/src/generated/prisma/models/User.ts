@@ -206,6 +206,8 @@ export type UserWhereInput = {
   isActive?: Prisma.BoolFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  notifications?: Prisma.NotificationListRelationFilter
+  recordedDisbursements?: Prisma.DisbursementListRelationFilter
   applicationReviews?: Prisma.ApplicationReviewListRelationFilter
   verificationJobs?: Prisma.VerificationJobListRelationFilter
   memberships?: Prisma.OrganizationMemberListRelationFilter
@@ -223,6 +225,8 @@ export type UserOrderByWithRelationInput = {
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  notifications?: Prisma.NotificationOrderByRelationAggregateInput
+  recordedDisbursements?: Prisma.DisbursementOrderByRelationAggregateInput
   applicationReviews?: Prisma.ApplicationReviewOrderByRelationAggregateInput
   verificationJobs?: Prisma.VerificationJobOrderByRelationAggregateInput
   memberships?: Prisma.OrganizationMemberOrderByRelationAggregateInput
@@ -243,6 +247,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   isActive?: Prisma.BoolFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  notifications?: Prisma.NotificationListRelationFilter
+  recordedDisbursements?: Prisma.DisbursementListRelationFilter
   applicationReviews?: Prisma.ApplicationReviewListRelationFilter
   verificationJobs?: Prisma.VerificationJobListRelationFilter
   memberships?: Prisma.OrganizationMemberListRelationFilter
@@ -288,6 +294,8 @@ export type UserCreateInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  recordedDisbursements?: Prisma.DisbursementCreateNestedManyWithoutRecordedByInput
   applicationReviews?: Prisma.ApplicationReviewCreateNestedManyWithoutReviewerInput
   verificationJobs?: Prisma.VerificationJobCreateNestedManyWithoutRequestedByInput
   memberships?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
@@ -305,6 +313,8 @@ export type UserUncheckedCreateInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  recordedDisbursements?: Prisma.DisbursementUncheckedCreateNestedManyWithoutRecordedByInput
   applicationReviews?: Prisma.ApplicationReviewUncheckedCreateNestedManyWithoutReviewerInput
   verificationJobs?: Prisma.VerificationJobUncheckedCreateNestedManyWithoutRequestedByInput
   memberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
@@ -322,6 +332,8 @@ export type UserUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  recordedDisbursements?: Prisma.DisbursementUpdateManyWithoutRecordedByNestedInput
   applicationReviews?: Prisma.ApplicationReviewUpdateManyWithoutReviewerNestedInput
   verificationJobs?: Prisma.VerificationJobUpdateManyWithoutRequestedByNestedInput
   memberships?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
@@ -339,6 +351,8 @@ export type UserUncheckedUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  recordedDisbursements?: Prisma.DisbursementUncheckedUpdateManyWithoutRecordedByNestedInput
   applicationReviews?: Prisma.ApplicationReviewUncheckedUpdateManyWithoutReviewerNestedInput
   verificationJobs?: Prisma.VerificationJobUncheckedUpdateManyWithoutRequestedByNestedInput
   memberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -517,6 +531,34 @@ export type UserUpdateOneRequiredWithoutApplicationReviewsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutApplicationReviewsInput, Prisma.UserUpdateWithoutApplicationReviewsInput>, Prisma.UserUncheckedUpdateWithoutApplicationReviewsInput>
 }
 
+export type UserCreateNestedOneWithoutNotificationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutNotificationsInput, Prisma.UserUncheckedCreateWithoutNotificationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutNotificationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutNotificationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutNotificationsInput, Prisma.UserUncheckedCreateWithoutNotificationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutNotificationsInput
+  upsert?: Prisma.UserUpsertWithoutNotificationsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutNotificationsInput, Prisma.UserUpdateWithoutNotificationsInput>, Prisma.UserUncheckedUpdateWithoutNotificationsInput>
+}
+
+export type UserCreateNestedOneWithoutRecordedDisbursementsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRecordedDisbursementsInput, Prisma.UserUncheckedCreateWithoutRecordedDisbursementsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRecordedDisbursementsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutRecordedDisbursementsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRecordedDisbursementsInput, Prisma.UserUncheckedCreateWithoutRecordedDisbursementsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRecordedDisbursementsInput
+  upsert?: Prisma.UserUpsertWithoutRecordedDisbursementsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRecordedDisbursementsInput, Prisma.UserUpdateWithoutRecordedDisbursementsInput>, Prisma.UserUncheckedUpdateWithoutRecordedDisbursementsInput>
+}
+
 export type UserCreateWithoutVerificationJobsInput = {
   id?: string
   name: string
@@ -526,6 +568,8 @@ export type UserCreateWithoutVerificationJobsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  recordedDisbursements?: Prisma.DisbursementCreateNestedManyWithoutRecordedByInput
   applicationReviews?: Prisma.ApplicationReviewCreateNestedManyWithoutReviewerInput
   memberships?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
   createdApiKeys?: Prisma.ApiKeyCreateNestedManyWithoutCreatedByInput
@@ -542,6 +586,8 @@ export type UserUncheckedCreateWithoutVerificationJobsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  recordedDisbursements?: Prisma.DisbursementUncheckedCreateNestedManyWithoutRecordedByInput
   applicationReviews?: Prisma.ApplicationReviewUncheckedCreateNestedManyWithoutReviewerInput
   memberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
   createdApiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutCreatedByInput
@@ -574,6 +620,8 @@ export type UserUpdateWithoutVerificationJobsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  recordedDisbursements?: Prisma.DisbursementUpdateManyWithoutRecordedByNestedInput
   applicationReviews?: Prisma.ApplicationReviewUpdateManyWithoutReviewerNestedInput
   memberships?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
   createdApiKeys?: Prisma.ApiKeyUpdateManyWithoutCreatedByNestedInput
@@ -590,6 +638,8 @@ export type UserUncheckedUpdateWithoutVerificationJobsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  recordedDisbursements?: Prisma.DisbursementUncheckedUpdateManyWithoutRecordedByNestedInput
   applicationReviews?: Prisma.ApplicationReviewUncheckedUpdateManyWithoutReviewerNestedInput
   memberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
   createdApiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -606,6 +656,8 @@ export type UserCreateWithoutMembershipsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  recordedDisbursements?: Prisma.DisbursementCreateNestedManyWithoutRecordedByInput
   applicationReviews?: Prisma.ApplicationReviewCreateNestedManyWithoutReviewerInput
   verificationJobs?: Prisma.VerificationJobCreateNestedManyWithoutRequestedByInput
   createdApiKeys?: Prisma.ApiKeyCreateNestedManyWithoutCreatedByInput
@@ -622,6 +674,8 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  recordedDisbursements?: Prisma.DisbursementUncheckedCreateNestedManyWithoutRecordedByInput
   applicationReviews?: Prisma.ApplicationReviewUncheckedCreateNestedManyWithoutReviewerInput
   verificationJobs?: Prisma.VerificationJobUncheckedCreateNestedManyWithoutRequestedByInput
   createdApiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutCreatedByInput
@@ -654,6 +708,8 @@ export type UserUpdateWithoutMembershipsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  recordedDisbursements?: Prisma.DisbursementUpdateManyWithoutRecordedByNestedInput
   applicationReviews?: Prisma.ApplicationReviewUpdateManyWithoutReviewerNestedInput
   verificationJobs?: Prisma.VerificationJobUpdateManyWithoutRequestedByNestedInput
   createdApiKeys?: Prisma.ApiKeyUpdateManyWithoutCreatedByNestedInput
@@ -670,6 +726,8 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  recordedDisbursements?: Prisma.DisbursementUncheckedUpdateManyWithoutRecordedByNestedInput
   applicationReviews?: Prisma.ApplicationReviewUncheckedUpdateManyWithoutReviewerNestedInput
   verificationJobs?: Prisma.VerificationJobUncheckedUpdateManyWithoutRequestedByNestedInput
   createdApiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -686,6 +744,8 @@ export type UserCreateWithoutCreatedApiKeysInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  recordedDisbursements?: Prisma.DisbursementCreateNestedManyWithoutRecordedByInput
   applicationReviews?: Prisma.ApplicationReviewCreateNestedManyWithoutReviewerInput
   verificationJobs?: Prisma.VerificationJobCreateNestedManyWithoutRequestedByInput
   memberships?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
@@ -702,6 +762,8 @@ export type UserUncheckedCreateWithoutCreatedApiKeysInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  recordedDisbursements?: Prisma.DisbursementUncheckedCreateNestedManyWithoutRecordedByInput
   applicationReviews?: Prisma.ApplicationReviewUncheckedCreateNestedManyWithoutReviewerInput
   verificationJobs?: Prisma.VerificationJobUncheckedCreateNestedManyWithoutRequestedByInput
   memberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
@@ -723,6 +785,8 @@ export type UserCreateWithoutRevokedApiKeysInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  recordedDisbursements?: Prisma.DisbursementCreateNestedManyWithoutRecordedByInput
   applicationReviews?: Prisma.ApplicationReviewCreateNestedManyWithoutReviewerInput
   verificationJobs?: Prisma.VerificationJobCreateNestedManyWithoutRequestedByInput
   memberships?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
@@ -739,6 +803,8 @@ export type UserUncheckedCreateWithoutRevokedApiKeysInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  recordedDisbursements?: Prisma.DisbursementUncheckedCreateNestedManyWithoutRecordedByInput
   applicationReviews?: Prisma.ApplicationReviewUncheckedCreateNestedManyWithoutReviewerInput
   verificationJobs?: Prisma.VerificationJobUncheckedCreateNestedManyWithoutRequestedByInput
   memberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
@@ -771,6 +837,8 @@ export type UserUpdateWithoutCreatedApiKeysInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  recordedDisbursements?: Prisma.DisbursementUpdateManyWithoutRecordedByNestedInput
   applicationReviews?: Prisma.ApplicationReviewUpdateManyWithoutReviewerNestedInput
   verificationJobs?: Prisma.VerificationJobUpdateManyWithoutRequestedByNestedInput
   memberships?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
@@ -787,6 +855,8 @@ export type UserUncheckedUpdateWithoutCreatedApiKeysInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  recordedDisbursements?: Prisma.DisbursementUncheckedUpdateManyWithoutRecordedByNestedInput
   applicationReviews?: Prisma.ApplicationReviewUncheckedUpdateManyWithoutReviewerNestedInput
   verificationJobs?: Prisma.VerificationJobUncheckedUpdateManyWithoutRequestedByNestedInput
   memberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -814,6 +884,8 @@ export type UserUpdateWithoutRevokedApiKeysInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  recordedDisbursements?: Prisma.DisbursementUpdateManyWithoutRecordedByNestedInput
   applicationReviews?: Prisma.ApplicationReviewUpdateManyWithoutReviewerNestedInput
   verificationJobs?: Prisma.VerificationJobUpdateManyWithoutRequestedByNestedInput
   memberships?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
@@ -830,6 +902,8 @@ export type UserUncheckedUpdateWithoutRevokedApiKeysInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  recordedDisbursements?: Prisma.DisbursementUncheckedUpdateManyWithoutRecordedByNestedInput
   applicationReviews?: Prisma.ApplicationReviewUncheckedUpdateManyWithoutReviewerNestedInput
   verificationJobs?: Prisma.VerificationJobUncheckedUpdateManyWithoutRequestedByNestedInput
   memberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -846,6 +920,8 @@ export type UserCreateWithoutCampaignsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  recordedDisbursements?: Prisma.DisbursementCreateNestedManyWithoutRecordedByInput
   applicationReviews?: Prisma.ApplicationReviewCreateNestedManyWithoutReviewerInput
   verificationJobs?: Prisma.VerificationJobCreateNestedManyWithoutRequestedByInput
   memberships?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
@@ -862,6 +938,8 @@ export type UserUncheckedCreateWithoutCampaignsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  recordedDisbursements?: Prisma.DisbursementUncheckedCreateNestedManyWithoutRecordedByInput
   applicationReviews?: Prisma.ApplicationReviewUncheckedCreateNestedManyWithoutReviewerInput
   verificationJobs?: Prisma.VerificationJobUncheckedCreateNestedManyWithoutRequestedByInput
   memberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
@@ -894,6 +972,8 @@ export type UserUpdateWithoutCampaignsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  recordedDisbursements?: Prisma.DisbursementUpdateManyWithoutRecordedByNestedInput
   applicationReviews?: Prisma.ApplicationReviewUpdateManyWithoutReviewerNestedInput
   verificationJobs?: Prisma.VerificationJobUpdateManyWithoutRequestedByNestedInput
   memberships?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
@@ -910,6 +990,8 @@ export type UserUncheckedUpdateWithoutCampaignsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  recordedDisbursements?: Prisma.DisbursementUncheckedUpdateManyWithoutRecordedByNestedInput
   applicationReviews?: Prisma.ApplicationReviewUncheckedUpdateManyWithoutReviewerNestedInput
   verificationJobs?: Prisma.VerificationJobUncheckedUpdateManyWithoutRequestedByNestedInput
   memberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -926,6 +1008,8 @@ export type UserCreateWithoutApplicationReviewsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  recordedDisbursements?: Prisma.DisbursementCreateNestedManyWithoutRecordedByInput
   verificationJobs?: Prisma.VerificationJobCreateNestedManyWithoutRequestedByInput
   memberships?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
   createdApiKeys?: Prisma.ApiKeyCreateNestedManyWithoutCreatedByInput
@@ -942,6 +1026,8 @@ export type UserUncheckedCreateWithoutApplicationReviewsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  recordedDisbursements?: Prisma.DisbursementUncheckedCreateNestedManyWithoutRecordedByInput
   verificationJobs?: Prisma.VerificationJobUncheckedCreateNestedManyWithoutRequestedByInput
   memberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
   createdApiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutCreatedByInput
@@ -974,6 +1060,8 @@ export type UserUpdateWithoutApplicationReviewsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  recordedDisbursements?: Prisma.DisbursementUpdateManyWithoutRecordedByNestedInput
   verificationJobs?: Prisma.VerificationJobUpdateManyWithoutRequestedByNestedInput
   memberships?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
   createdApiKeys?: Prisma.ApiKeyUpdateManyWithoutCreatedByNestedInput
@@ -990,6 +1078,184 @@ export type UserUncheckedUpdateWithoutApplicationReviewsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  recordedDisbursements?: Prisma.DisbursementUncheckedUpdateManyWithoutRecordedByNestedInput
+  verificationJobs?: Prisma.VerificationJobUncheckedUpdateManyWithoutRequestedByNestedInput
+  memberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  createdApiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedApiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutRevokedByNestedInput
+  campaigns?: Prisma.ScholarshipCampaignUncheckedUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserCreateWithoutNotificationsInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  platformRole?: $Enums.PlatformRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  recordedDisbursements?: Prisma.DisbursementCreateNestedManyWithoutRecordedByInput
+  applicationReviews?: Prisma.ApplicationReviewCreateNestedManyWithoutReviewerInput
+  verificationJobs?: Prisma.VerificationJobCreateNestedManyWithoutRequestedByInput
+  memberships?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  createdApiKeys?: Prisma.ApiKeyCreateNestedManyWithoutCreatedByInput
+  revokedApiKeys?: Prisma.ApiKeyCreateNestedManyWithoutRevokedByInput
+  campaigns?: Prisma.ScholarshipCampaignCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutNotificationsInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  platformRole?: $Enums.PlatformRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  recordedDisbursements?: Prisma.DisbursementUncheckedCreateNestedManyWithoutRecordedByInput
+  applicationReviews?: Prisma.ApplicationReviewUncheckedCreateNestedManyWithoutReviewerInput
+  verificationJobs?: Prisma.VerificationJobUncheckedCreateNestedManyWithoutRequestedByInput
+  memberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  createdApiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedApiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutRevokedByInput
+  campaigns?: Prisma.ScholarshipCampaignUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutNotificationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutNotificationsInput, Prisma.UserUncheckedCreateWithoutNotificationsInput>
+}
+
+export type UserUpsertWithoutNotificationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutNotificationsInput, Prisma.UserUncheckedUpdateWithoutNotificationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutNotificationsInput, Prisma.UserUncheckedCreateWithoutNotificationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutNotificationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutNotificationsInput, Prisma.UserUncheckedUpdateWithoutNotificationsInput>
+}
+
+export type UserUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  platformRole?: Prisma.EnumPlatformRoleFieldUpdateOperationsInput | $Enums.PlatformRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  recordedDisbursements?: Prisma.DisbursementUpdateManyWithoutRecordedByNestedInput
+  applicationReviews?: Prisma.ApplicationReviewUpdateManyWithoutReviewerNestedInput
+  verificationJobs?: Prisma.VerificationJobUpdateManyWithoutRequestedByNestedInput
+  memberships?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  createdApiKeys?: Prisma.ApiKeyUpdateManyWithoutCreatedByNestedInput
+  revokedApiKeys?: Prisma.ApiKeyUpdateManyWithoutRevokedByNestedInput
+  campaigns?: Prisma.ScholarshipCampaignUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  platformRole?: Prisma.EnumPlatformRoleFieldUpdateOperationsInput | $Enums.PlatformRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  recordedDisbursements?: Prisma.DisbursementUncheckedUpdateManyWithoutRecordedByNestedInput
+  applicationReviews?: Prisma.ApplicationReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  verificationJobs?: Prisma.VerificationJobUncheckedUpdateManyWithoutRequestedByNestedInput
+  memberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  createdApiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedApiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutRevokedByNestedInput
+  campaigns?: Prisma.ScholarshipCampaignUncheckedUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserCreateWithoutRecordedDisbursementsInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  platformRole?: $Enums.PlatformRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  applicationReviews?: Prisma.ApplicationReviewCreateNestedManyWithoutReviewerInput
+  verificationJobs?: Prisma.VerificationJobCreateNestedManyWithoutRequestedByInput
+  memberships?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  createdApiKeys?: Prisma.ApiKeyCreateNestedManyWithoutCreatedByInput
+  revokedApiKeys?: Prisma.ApiKeyCreateNestedManyWithoutRevokedByInput
+  campaigns?: Prisma.ScholarshipCampaignCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutRecordedDisbursementsInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  platformRole?: $Enums.PlatformRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  applicationReviews?: Prisma.ApplicationReviewUncheckedCreateNestedManyWithoutReviewerInput
+  verificationJobs?: Prisma.VerificationJobUncheckedCreateNestedManyWithoutRequestedByInput
+  memberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  createdApiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedApiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutRevokedByInput
+  campaigns?: Prisma.ScholarshipCampaignUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutRecordedDisbursementsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutRecordedDisbursementsInput, Prisma.UserUncheckedCreateWithoutRecordedDisbursementsInput>
+}
+
+export type UserUpsertWithoutRecordedDisbursementsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRecordedDisbursementsInput, Prisma.UserUncheckedUpdateWithoutRecordedDisbursementsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRecordedDisbursementsInput, Prisma.UserUncheckedCreateWithoutRecordedDisbursementsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRecordedDisbursementsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRecordedDisbursementsInput, Prisma.UserUncheckedUpdateWithoutRecordedDisbursementsInput>
+}
+
+export type UserUpdateWithoutRecordedDisbursementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  platformRole?: Prisma.EnumPlatformRoleFieldUpdateOperationsInput | $Enums.PlatformRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationReviewUpdateManyWithoutReviewerNestedInput
+  verificationJobs?: Prisma.VerificationJobUpdateManyWithoutRequestedByNestedInput
+  memberships?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  createdApiKeys?: Prisma.ApiKeyUpdateManyWithoutCreatedByNestedInput
+  revokedApiKeys?: Prisma.ApiKeyUpdateManyWithoutRevokedByNestedInput
+  campaigns?: Prisma.ScholarshipCampaignUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRecordedDisbursementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  platformRole?: Prisma.EnumPlatformRoleFieldUpdateOperationsInput | $Enums.PlatformRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationReviewUncheckedUpdateManyWithoutReviewerNestedInput
   verificationJobs?: Prisma.VerificationJobUncheckedUpdateManyWithoutRequestedByNestedInput
   memberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
   createdApiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1003,6 +1269,8 @@ export type UserUncheckedUpdateWithoutApplicationReviewsInput = {
  */
 
 export type UserCountOutputType = {
+  notifications: number
+  recordedDisbursements: number
   applicationReviews: number
   verificationJobs: number
   memberships: number
@@ -1012,6 +1280,8 @@ export type UserCountOutputType = {
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
+  recordedDisbursements?: boolean | UserCountOutputTypeCountRecordedDisbursementsArgs
   applicationReviews?: boolean | UserCountOutputTypeCountApplicationReviewsArgs
   verificationJobs?: boolean | UserCountOutputTypeCountVerificationJobsArgs
   memberships?: boolean | UserCountOutputTypeCountMembershipsArgs
@@ -1028,6 +1298,20 @@ export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
    * Select specific fields to fetch from the UserCountOutputType
    */
   select?: Prisma.UserCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountNotificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NotificationWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRecordedDisbursementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DisbursementWhereInput
 }
 
 /**
@@ -1082,6 +1366,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
+  recordedDisbursements?: boolean | Prisma.User$recordedDisbursementsArgs<ExtArgs>
   applicationReviews?: boolean | Prisma.User$applicationReviewsArgs<ExtArgs>
   verificationJobs?: boolean | Prisma.User$verificationJobsArgs<ExtArgs>
   memberships?: boolean | Prisma.User$membershipsArgs<ExtArgs>
@@ -1126,6 +1412,8 @@ export type UserSelectScalar = {
 
 export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "passwordHash" | "platformRole" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
+  recordedDisbursements?: boolean | Prisma.User$recordedDisbursementsArgs<ExtArgs>
   applicationReviews?: boolean | Prisma.User$applicationReviewsArgs<ExtArgs>
   verificationJobs?: boolean | Prisma.User$verificationJobsArgs<ExtArgs>
   memberships?: boolean | Prisma.User$membershipsArgs<ExtArgs>
@@ -1140,6 +1428,8 @@ export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
   objects: {
+    notifications: Prisma.$NotificationPayload<ExtArgs>[]
+    recordedDisbursements: Prisma.$DisbursementPayload<ExtArgs>[]
     applicationReviews: Prisma.$ApplicationReviewPayload<ExtArgs>[]
     verificationJobs: Prisma.$VerificationJobPayload<ExtArgs>[]
     memberships: Prisma.$OrganizationMemberPayload<ExtArgs>[]
@@ -1550,6 +1840,8 @@ readonly fields: UserFieldRefs;
  */
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  notifications<T extends Prisma.User$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  recordedDisbursements<T extends Prisma.User$recordedDisbursementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$recordedDisbursementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DisbursementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   applicationReviews<T extends Prisma.User$applicationReviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$applicationReviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApplicationReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   verificationJobs<T extends Prisma.User$verificationJobsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$verificationJobsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VerificationJobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   memberships<T extends Prisma.User$membershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$membershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrganizationMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1983,6 +2275,54 @@ export type UserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Limit how many Users to delete.
    */
   limit?: number
+}
+
+/**
+ * User.notifications
+ */
+export type User$notificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Notification
+   */
+  select?: Prisma.NotificationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Notification
+   */
+  omit?: Prisma.NotificationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationInclude<ExtArgs> | null
+  where?: Prisma.NotificationWhereInput
+  orderBy?: Prisma.NotificationOrderByWithRelationInput | Prisma.NotificationOrderByWithRelationInput[]
+  cursor?: Prisma.NotificationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NotificationScalarFieldEnum | Prisma.NotificationScalarFieldEnum[]
+}
+
+/**
+ * User.recordedDisbursements
+ */
+export type User$recordedDisbursementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Disbursement
+   */
+  select?: Prisma.DisbursementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Disbursement
+   */
+  omit?: Prisma.DisbursementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DisbursementInclude<ExtArgs> | null
+  where?: Prisma.DisbursementWhereInput
+  orderBy?: Prisma.DisbursementOrderByWithRelationInput | Prisma.DisbursementOrderByWithRelationInput[]
+  cursor?: Prisma.DisbursementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DisbursementScalarFieldEnum | Prisma.DisbursementScalarFieldEnum[]
 }
 
 /**

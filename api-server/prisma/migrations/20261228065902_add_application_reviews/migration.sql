@@ -34,17 +34,3 @@ ALTER TABLE "application_reviews" ADD CONSTRAINT "application_reviews_applicatio
 
 -- AddForeignKey
 ALTER TABLE "application_reviews" ADD CONSTRAINT "application_reviews_reviewerId_fkey" FOREIGN KEY ("reviewerId") REFERENCES "users"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
-
-ALTER TABLE "scholarship_campaigns"
-ADD CONSTRAINT "valid_campaign_allocation"
-CHECK (
-  "allocatedPaise" >= 0
-  AND "allocatedPaise" <= "budgetPaise"
-);
-
-ALTER TABLE "scholarship_applications"
-ADD CONSTRAINT "positive_scholarship_award"
-CHECK (
-  "awardedPaise" IS NULL
-  OR "awardedPaise" > 0
-);

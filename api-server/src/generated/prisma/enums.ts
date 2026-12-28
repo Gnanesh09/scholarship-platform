@@ -76,3 +76,26 @@ export const ReviewDecision = {
 } as const
 
 export type ReviewDecision = (typeof ReviewDecision)[keyof typeof ReviewDecision]
+
+
+export const NotificationType = {
+  MEMBER_ADDED: 'MEMBER_ADDED',
+  ROLE_CHANGED: 'ROLE_CHANGED',
+  MEMBER_REMOVED: 'MEMBER_REMOVED',
+  APPLICATION_APPROVED: 'APPLICATION_APPROVED',
+  APPLICATION_REJECTED: 'APPLICATION_REJECTED',
+  INFORMATION_REQUIRED: 'INFORMATION_REQUIRED',
+  DISBURSEMENT_RECORDED: 'DISBURSEMENT_RECORDED',
+  SYSTEM: 'SYSTEM'
+} as const
+
+export type NotificationType = (typeof NotificationType)[keyof typeof NotificationType]
+
+
+export const DisbursementStatus = {
+  PENDING: 'PENDING',
+  PAID: 'PAID',
+  FAILED: 'FAILED'
+} as const
+
+export type DisbursementStatus = (typeof DisbursementStatus)[keyof typeof DisbursementStatus]

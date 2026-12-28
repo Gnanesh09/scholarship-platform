@@ -60,7 +60,9 @@ export const ModelName = {
   ScholarshipCampaign: 'ScholarshipCampaign',
   ApplicationReview: 'ApplicationReview',
   ScholarshipApplication: 'ScholarshipApplication',
-  ApplicationDocument: 'ApplicationDocument'
+  ApplicationDocument: 'ApplicationDocument',
+  Notification: 'Notification',
+  Disbursement: 'Disbursement'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -243,6 +245,38 @@ export const ApplicationDocumentScalarFieldEnum = {
 } as const
 
 export type ApplicationDocumentScalarFieldEnum = (typeof ApplicationDocumentScalarFieldEnum)[keyof typeof ApplicationDocumentScalarFieldEnum]
+
+
+export const NotificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  type: 'type',
+  title: 'title',
+  message: 'message',
+  isRead: 'isRead',
+  readAt: 'readAt',
+  createdAt: 'createdAt'
+} as const
+
+export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
+
+
+export const DisbursementScalarFieldEnum = {
+  id: 'id',
+  applicationId: 'applicationId',
+  organizationId: 'organizationId',
+  recordedById: 'recordedById',
+  amountPaise: 'amountPaise',
+  currency: 'currency',
+  status: 'status',
+  transactionReference: 'transactionReference',
+  remarks: 'remarks',
+  paidAt: 'paidAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DisbursementScalarFieldEnum = (typeof DisbursementScalarFieldEnum)[keyof typeof DisbursementScalarFieldEnum]
 
 
 export const SortOrder = {

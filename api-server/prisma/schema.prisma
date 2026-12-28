@@ -55,6 +55,23 @@ enum ReviewDecision {
   NEEDS_INFORMATION
 }
 
+enum NotificationType {
+  MEMBER_ADDED
+  ROLE_CHANGED
+  MEMBER_REMOVED
+  APPLICATION_APPROVED
+  APPLICATION_REJECTED
+  INFORMATION_REQUIRED
+  DISBURSEMENT_RECORDED
+  SYSTEM
+}
+
+enum DisbursementStatus {
+  PENDING
+  PAID
+  FAILED
+}
+
 model VerificationJob {
   id             String @id @default(uuid()) @db.Uuid
   organizationId String @db.Uuid
@@ -90,14 +107,16 @@ model VerificationJob {
 }
 
 model User {
-  applicationReviews ApplicationReview[]
-  verificationJobs   VerificationJob[]
-  id                 String              @id @default(uuid()) @db.Uuid
-  name               String
-  email              String              @unique
-  passwordHash       String
-  platformRole       PlatformRole        @default(USER)
-  isActive           Boolean             @default(true)
+  notifications         Notification[]
+  recordedDisbursements Disbursement[]
+  applicationReviews    ApplicationReview[]
+  verificationJobs      VerificationJob[]
+  id                    String              @id @default(uuid()) @db.Uuid
+  name                  String
+  email                 String              @unique
+  passwordHash          String
+  platformRole          PlatformRole        @default(USER)
+  isActive              Boolean             @default(true)
 
   memberships    OrganizationMember[]
   createdApiKeys ApiKey[]              @relation("ApiKeyCreator")
@@ -248,6 +267,7 @@ model ApplicationReview {
 }
 
 model ScholarshipApplication {
+  disbursement     Disbursement?
   awardedPaise     BigInt?
   reviews          ApplicationReview[]
   verificationJobs VerificationJob[]
@@ -297,4 +317,51 @@ model ApplicationDocument {
   @@unique([applicationId, documentType])
   @@index([organizationId, applicationId])
   @@map("application_documents")
+}
+
+model Notification {
+  id     String @id @default(uuid()) @db.Uuid
+  userId String @db.Uuid
+
+  type    NotificationType
+  title   String
+  message String
+
+  isRead Boolean   @default(false)
+  readAt DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+
+  @@index([userId, isRead, createdAt])
+  @@map("notifications")
+}
+
+model Disbursement {
+  id             String @id @default(uuid()) @db.Uuid
+  applicationId  String @unique @db.Uuid
+  organizationId String @db.Uuid
+  recordedById   String @db.Uuid
+
+  amountPaise BigInt
+  currency    String @default("INR")
+
+  status DisbursementStatus @default(PENDING)
+
+  transactionReference String?
+  remarks              String?
+
+  paidAt DateTime?
+
+  application ScholarshipApplication @relation(fields: [applicationId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  recordedBy  User                   @relation(fields: [recordedById], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([applicationId, organizationId])
+  @@unique([organizationId, transactionReference])
+  @@index([organizationId, status])
+  @@map("disbursements")
 }
