@@ -1,6 +1,6 @@
 import type { RequestHandler, Response } from "express";
 import { Prisma } from "../../../generated/prisma/client";
-
+import { z } from "zod";
 import {
   uuidSchema,
   createCampaignSchema,
@@ -14,6 +14,7 @@ import {
   updateCampaignStatus,
   submitApplication,
   getApplication,
+  listApplications,
 } from "../../../modules/scholarship/scholarship.service";
 
 function sendError(
@@ -219,6 +220,66 @@ export const getApplicationController: RequestHandler = async (
     res.status(200).json({
       success: true,
       data: application,
+      requestId: res.locals.requestId,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const listApplicationsSchema = z.object({
+  page: z.coerce.number().int().min(1).max(100000).default(1),
+
+  limit: z.coerce.number().int().min(1).max(100).default(20),
+
+  campaignId: z.string().uuid().optional(),
+
+  status: z
+    .enum([
+      "SUBMITTED",
+      "VERIFYING",
+      "REVIEW_REQUIRED",
+      "NEEDS_INFORMATION",
+      "APPROVED",
+      "REJECTED",
+      "WITHDRAWN",
+    ])
+    .optional(),
+});
+
+export const listApplicationsController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const parsed = listApplicationsSchema.safeParse(req.query);
+
+    if (!parsed.success) {
+      return sendError(
+        res,
+        400,
+        "INVALID_QUERY",
+        "Invalid pagination or filter parameters",
+      );
+    }
+
+    const { page, limit, campaignId, status } = parsed.data;
+
+    const result = await listApplications(
+      res.locals.organization.id,
+      page,
+      limit,
+      campaignId,
+      status,
+    );
+
+    res.setHeader("Cache-Control", "no-store");
+
+    res.status(200).json({
+      success: true,
+      data: result.applications,
+      pagination: result.pagination,
       requestId: res.locals.requestId,
     });
   } catch (error) {

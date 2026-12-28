@@ -12,6 +12,7 @@
     "prisma": "7"
   },
   "scripts": {
+    "worker": "bun run src/workers/verification.worker.ts",
     "dev": "bun --watch src/server.ts",
     "start": "bun src/server.ts",
     "test": "bun test",

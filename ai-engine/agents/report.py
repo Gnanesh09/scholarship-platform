@@ -12,22 +12,22 @@ from metrics import (
     LLM_FAILURES,
 )
 
+
 logger = logging.getLogger(__name__)
 
-llm = None
 
-if GROQ_API_KEY and GROQ_MODEL:
-    llm = ChatGroq(
-        model=GROQ_MODEL,
-        api_key=GROQ_API_KEY,
-        temperature=0,
-        max_tokens=1024,
-        timeout=15,
-        max_retries=0,
-    )
+llm = ChatGroq(
+    model=GROQ_MODEL,
+    api_key=GROQ_API_KEY,
+    temperature=0,
+    max_tokens=1500,
+    timeout=30,
+    max_retries=0,
+)
 
 
 async def report_agent(state):
+
     AGENT_EXECUTIONS.labels(agent="report").inc()
 
     with AGENT_DURATION.labels(agent="report").time():
@@ -36,38 +36,48 @@ async def report_agent(state):
             "incomeWithinLimit": state["incomeWithinLimit"],
             "academicThresholdMet": state["academicThresholdMet"],
             "documentStatus": state["documentStatus"],
-            "requiredDocumentCount": state["requiredDocumentCount"],
-        }
-
-        fallback = {
-            "summary": (
-                "Preliminary rule checks completed using "
-                "self-reported data. Supporting documents "
-                "have not been verified. Human review is required."
+            "missingDocumentCount": len(state["missingDocuments"]),
+            "unreadableDocumentCount": len(
+                state["unreadableDocuments"]
             ),
-            "summarySource": "fallback",
-            "model": None,
-            "inputTokens": 0,
-            "outputTokens": 0,
-        }
 
-        if llm is None:
-            return fallback
+            "flags": [
+                flag["code"]
+                for flag in state["flags"]
+            ],
+
+            "comparisons": [
+                {
+                    "field": item["field"],
+                    "matched": item["matched"],
+                }
+                for item in state["comparisons"]
+            ],
+        }
 
         try:
             response = await llm.ainvoke([
                 (
                     "system",
                     """
-                    You prepare scholarship review summaries.
+                    You assist scholarship application reviewers.
 
-                    Summarize only the supplied findings.
-                    Treat all rule checks as preliminary.
-                    Do not invent evidence.
-                    Do not approve or reject applicants.
-                    Clearly state that documents are unverified.
-                    Mention any rule mismatch neutrally.
-                    Keep the summary under 100 words.
+                    Write a concise evidence-based review summary.
+
+                    Explain:
+                    1. Self-reported eligibility checks.
+                    2. Document completeness.
+                    3. Detected discrepancies.
+                    4. Items requiring human verification.
+
+                    Rules:
+                    - Use only the provided findings.
+                    - Never invent evidence.
+                    - Do not approve or reject applicants.
+                    - Do not accuse applicants of fraud.
+                    - Recognize possible document extraction errors.
+                    - Do not claim documents are authentic.
+                    - Keep the report under 150 words.
                     """
                 ),
                 ("human", json.dumps(findings)),
@@ -78,14 +88,19 @@ async def report_agent(state):
             input_tokens = usage.get("input_tokens", 0) or 0
             output_tokens = usage.get("output_tokens", 0) or 0
 
-            LLM_TOKENS.labels(direction="input").inc(input_tokens)
-            LLM_TOKENS.labels(direction="output").inc(output_tokens)
+            LLM_TOKENS.labels(
+                direction="input"
+            ).inc(input_tokens)
+
+            LLM_TOKENS.labels(
+                direction="output"
+            ).inc(output_tokens)
 
             if not isinstance(response.content, str):
-                raise ValueError("Unexpected model response")
+                raise ValueError("Invalid report")
 
             if not response.content.strip():
-                raise ValueError("Empty model response")
+                raise ValueError("Empty report")
 
             return {
                 "summary": response.content.strip()[:4000],
@@ -96,6 +111,7 @@ async def report_agent(state):
             }
 
         except Exception as error:
+
             LLM_FAILURES.inc()
 
             logger.warning(
@@ -103,4 +119,13 @@ async def report_agent(state):
                 type(error).__name__,
             )
 
-            return fallback
+            return {
+                "summary": (
+                    "Automated checks completed. "
+                    "Review the structured findings manually."
+                ),
+                "summarySource": "fallback",
+                "model": None,
+                "inputTokens": 0,
+                "outputTokens": 0,
+            }

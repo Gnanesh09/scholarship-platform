@@ -18,6 +18,11 @@ export { Prisma }
 export * as $Enums from './enums.ts'
 export * from './enums.ts';
 /**
+ * Model VerificationJob
+ * 
+ */
+export type VerificationJob = Prisma.VerificationJobModel
+/**
  * Model User
  * 
  */

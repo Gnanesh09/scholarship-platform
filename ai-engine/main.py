@@ -164,7 +164,7 @@ async def verification_preview(payload: VerificationInput):
             verification_graph.ainvoke({
                 "input": payload.model_dump()
             }),
-            timeout=25,
+            timeout=45,
         )
 
     except asyncio.TimeoutError:

@@ -1,6 +1,6 @@
 import { prisma } from "../../database/client";
 import { traceOperation } from "../../observability/trace-operation";
-
+import type { ApplicationStatus } from "../../generated/prisma/client";
 import type {
   CreateCampaignInput,
   SubmitApplicationInput,
@@ -204,5 +204,70 @@ export async function getApplication(
         updatedAt: true,
       },
     });
+  });
+}
+
+export async function listApplications(
+  organizationId: string,
+  page: number,
+  limit: number,
+  campaignId?: string,
+  status?: ApplicationStatus,
+) {
+  return traceOperation("application.list", async () => {
+    const where = {
+      organizationId,
+      ...(campaignId && { campaignId }),
+      ...(status && { status }),
+    };
+
+    const [applications, total] = await prisma.$transaction([
+      prisma.scholarshipApplication.findMany({
+        where,
+
+        skip: (page - 1) * limit,
+        take: limit,
+
+        orderBy: [{ submittedAt: "desc" }, { id: "desc" }],
+
+        select: {
+          id: true,
+          applicantName: true,
+          applicantEmail: true,
+          status: true,
+          submittedAt: true,
+
+          campaign: {
+            select: {
+              id: true,
+              title: true,
+            },
+          },
+
+          _count: {
+            select: {
+              documents: true,
+            },
+          },
+        },
+      }),
+
+      prisma.scholarshipApplication.count({
+        where,
+      }),
+    ]);
+
+    return {
+      applications,
+
+      pagination: {
+        page,
+        limit,
+        total,
+        totalPages: Math.ceil(total / limit),
+        hasNextPage: page * limit < total,
+        hasPreviousPage: page > 1,
+      },
+    };
   });
 }

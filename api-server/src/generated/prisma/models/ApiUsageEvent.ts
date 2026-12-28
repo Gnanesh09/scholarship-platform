@@ -516,14 +516,6 @@ export type ApiUsageEventUncheckedUpdateManyWithoutApiKeyNestedInput = {
   deleteMany?: Prisma.ApiUsageEventScalarWhereInput | Prisma.ApiUsageEventScalarWhereInput[]
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type ApiUsageEventCreateWithoutApiKeyInput = {
   id?: string
   requestId?: string | null

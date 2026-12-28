@@ -2,9 +2,7 @@ import { Router } from "express";
 import { authenticate } from "../../../middleware/authenticate";
 import { requireOrganization } from "../../../middleware/require-organization";
 import { requireRole } from "../../../middleware/require-role";
-import {
-  previewVerificationController,
-} from "../controllers/verification.controller";
+import { previewVerificationController } from "../controllers/verification.controller";
 import {
   getOrganizationController,
   getMembersController,
@@ -21,16 +19,17 @@ import {
 import { getUsageController } from "../controllers/usage.controller";
 import {
   createCampaignController,
+  listApplicationsController,
   listCampaignsController,
   updateCampaignStatusController,
 } from "../controllers/scholarship.controller";
 
-
-
+import { extractDocumentController } from "../controllers/document.controller";
 import {
-  extractDocumentController,
-} from "../controllers/document.controller";
-
+  createVerificationJobController,
+  getVerificationJobController,
+  listVerificationJobsController,
+} from "../controllers/verification-job.controller";
 
 const router = Router();
 
@@ -162,7 +161,6 @@ router.post(
   previewVerificationController,
 );
 
-
 router.post(
   "/:organizationId/applications/:applicationId/documents/:documentId/extract",
 
@@ -176,4 +174,57 @@ router.post(
 
   extractDocumentController,
 );
+
+router.get(
+  "/:organizationId/applications",
+
+  trackRoute("/api/v1/organizations/:organizationId/applications"),
+
+  authenticate,
+  requireOrganization,
+  requireRole("OWNER", "ADMIN", "REVIEWER"),
+
+  listApplicationsController,
+);
+
+router.post(
+  "/:organizationId/applications/:applicationId/verification-jobs",
+
+  trackRoute(
+    "/api/v1/organizations/:organizationId/applications/:applicationId/verification-jobs",
+  ),
+
+  authenticate,
+  requireOrganization,
+  requireRole("OWNER", "ADMIN", "REVIEWER"),
+
+  createVerificationJobController,
+);
+
+router.get(
+  "/:organizationId/verification-jobs/:jobId",
+
+  trackRoute("/api/v1/organizations/:organizationId/verification-jobs/:jobId"),
+
+  authenticate,
+  requireOrganization,
+  requireRole("OWNER", "ADMIN", "REVIEWER"),
+
+  getVerificationJobController,
+);
+
+router.get(
+  "/:organizationId/applications/:applicationId/verification-jobs",
+
+  trackRoute(
+    "/api/v1/organizations/:organizationId/applications/:applicationId/verification-jobs",
+  ),
+
+  authenticate,
+  requireOrganization,
+  requireRole("OWNER", "ADMIN", "REVIEWER"),
+
+  listVerificationJobsController,
+);
+
 export default router;

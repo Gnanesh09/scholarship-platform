@@ -619,14 +619,6 @@ export type ApiKeyUncheckedUpdateManyWithoutOrganizationNestedInput = {
   deleteMany?: Prisma.ApiKeyScalarWhereInput | Prisma.ApiKeyScalarWhereInput[]
 }
 
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
 export type ApiKeyCreateNestedOneWithoutUsageEventsInput = {
   create?: Prisma.XOR<Prisma.ApiKeyCreateWithoutUsageEventsInput, Prisma.ApiKeyUncheckedCreateWithoutUsageEventsInput>
   connectOrCreate?: Prisma.ApiKeyCreateOrConnectWithoutUsageEventsInput
