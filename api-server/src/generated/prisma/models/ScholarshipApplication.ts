@@ -20,11 +20,22 @@ export type ScholarshipApplicationModel = runtime.Types.Result.DefaultSelection<
 
 export type AggregateScholarshipApplication = {
   _count: ScholarshipApplicationCountAggregateOutputType | null
+  _avg: ScholarshipApplicationAvgAggregateOutputType | null
+  _sum: ScholarshipApplicationSumAggregateOutputType | null
   _min: ScholarshipApplicationMinAggregateOutputType | null
   _max: ScholarshipApplicationMaxAggregateOutputType | null
 }
 
+export type ScholarshipApplicationAvgAggregateOutputType = {
+  awardedPaise: number | null
+}
+
+export type ScholarshipApplicationSumAggregateOutputType = {
+  awardedPaise: bigint | null
+}
+
 export type ScholarshipApplicationMinAggregateOutputType = {
+  awardedPaise: bigint | null
   id: string | null
   organizationId: string | null
   campaignId: string | null
@@ -37,6 +48,7 @@ export type ScholarshipApplicationMinAggregateOutputType = {
 }
 
 export type ScholarshipApplicationMaxAggregateOutputType = {
+  awardedPaise: bigint | null
   id: string | null
   organizationId: string | null
   campaignId: string | null
@@ -49,6 +61,7 @@ export type ScholarshipApplicationMaxAggregateOutputType = {
 }
 
 export type ScholarshipApplicationCountAggregateOutputType = {
+  awardedPaise: number
   id: number
   organizationId: number
   campaignId: number
@@ -63,7 +76,16 @@ export type ScholarshipApplicationCountAggregateOutputType = {
 }
 
 
+export type ScholarshipApplicationAvgAggregateInputType = {
+  awardedPaise?: true
+}
+
+export type ScholarshipApplicationSumAggregateInputType = {
+  awardedPaise?: true
+}
+
 export type ScholarshipApplicationMinAggregateInputType = {
+  awardedPaise?: true
   id?: true
   organizationId?: true
   campaignId?: true
@@ -76,6 +98,7 @@ export type ScholarshipApplicationMinAggregateInputType = {
 }
 
 export type ScholarshipApplicationMaxAggregateInputType = {
+  awardedPaise?: true
   id?: true
   organizationId?: true
   campaignId?: true
@@ -88,6 +111,7 @@ export type ScholarshipApplicationMaxAggregateInputType = {
 }
 
 export type ScholarshipApplicationCountAggregateInputType = {
+  awardedPaise?: true
   id?: true
   organizationId?: true
   campaignId?: true
@@ -139,6 +163,18 @@ export type ScholarshipApplicationAggregateArgs<ExtArgs extends runtime.Types.Ex
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: ScholarshipApplicationAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: ScholarshipApplicationSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: ScholarshipApplicationMinAggregateInputType
@@ -169,11 +205,14 @@ export type ScholarshipApplicationGroupByArgs<ExtArgs extends runtime.Types.Exte
   take?: number
   skip?: number
   _count?: ScholarshipApplicationCountAggregateInputType | true
+  _avg?: ScholarshipApplicationAvgAggregateInputType
+  _sum?: ScholarshipApplicationSumAggregateInputType
   _min?: ScholarshipApplicationMinAggregateInputType
   _max?: ScholarshipApplicationMaxAggregateInputType
 }
 
 export type ScholarshipApplicationGroupByOutputType = {
+  awardedPaise: bigint | null
   id: string
   organizationId: string
   campaignId: string
@@ -185,6 +224,8 @@ export type ScholarshipApplicationGroupByOutputType = {
   createdAt: Date
   updatedAt: Date
   _count: ScholarshipApplicationCountAggregateOutputType | null
+  _avg: ScholarshipApplicationAvgAggregateOutputType | null
+  _sum: ScholarshipApplicationSumAggregateOutputType | null
   _min: ScholarshipApplicationMinAggregateOutputType | null
   _max: ScholarshipApplicationMaxAggregateOutputType | null
 }
@@ -208,6 +249,7 @@ export type ScholarshipApplicationWhereInput = {
   AND?: Prisma.ScholarshipApplicationWhereInput | Prisma.ScholarshipApplicationWhereInput[]
   OR?: Prisma.ScholarshipApplicationWhereInput[]
   NOT?: Prisma.ScholarshipApplicationWhereInput | Prisma.ScholarshipApplicationWhereInput[]
+  awardedPaise?: Prisma.BigIntNullableFilter<"ScholarshipApplication"> | bigint | number | null
   id?: Prisma.UuidFilter<"ScholarshipApplication"> | string
   organizationId?: Prisma.UuidFilter<"ScholarshipApplication"> | string
   campaignId?: Prisma.UuidFilter<"ScholarshipApplication"> | string
@@ -218,12 +260,14 @@ export type ScholarshipApplicationWhereInput = {
   submittedAt?: Prisma.DateTimeFilter<"ScholarshipApplication"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"ScholarshipApplication"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ScholarshipApplication"> | Date | string
+  reviews?: Prisma.ApplicationReviewListRelationFilter
   verificationJobs?: Prisma.VerificationJobListRelationFilter
   campaign?: Prisma.XOR<Prisma.ScholarshipCampaignScalarRelationFilter, Prisma.ScholarshipCampaignWhereInput>
   documents?: Prisma.ApplicationDocumentListRelationFilter
 }
 
 export type ScholarshipApplicationOrderByWithRelationInput = {
+  awardedPaise?: Prisma.SortOrderInput | Prisma.SortOrder
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   campaignId?: Prisma.SortOrder
@@ -234,6 +278,7 @@ export type ScholarshipApplicationOrderByWithRelationInput = {
   submittedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  reviews?: Prisma.ApplicationReviewOrderByRelationAggregateInput
   verificationJobs?: Prisma.VerificationJobOrderByRelationAggregateInput
   campaign?: Prisma.ScholarshipCampaignOrderByWithRelationInput
   documents?: Prisma.ApplicationDocumentOrderByRelationAggregateInput
@@ -245,6 +290,7 @@ export type ScholarshipApplicationWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.ScholarshipApplicationWhereInput | Prisma.ScholarshipApplicationWhereInput[]
   OR?: Prisma.ScholarshipApplicationWhereInput[]
   NOT?: Prisma.ScholarshipApplicationWhereInput | Prisma.ScholarshipApplicationWhereInput[]
+  awardedPaise?: Prisma.BigIntNullableFilter<"ScholarshipApplication"> | bigint | number | null
   organizationId?: Prisma.UuidFilter<"ScholarshipApplication"> | string
   campaignId?: Prisma.UuidFilter<"ScholarshipApplication"> | string
   applicantName?: Prisma.StringFilter<"ScholarshipApplication"> | string
@@ -254,12 +300,14 @@ export type ScholarshipApplicationWhereUniqueInput = Prisma.AtLeast<{
   submittedAt?: Prisma.DateTimeFilter<"ScholarshipApplication"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"ScholarshipApplication"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ScholarshipApplication"> | Date | string
+  reviews?: Prisma.ApplicationReviewListRelationFilter
   verificationJobs?: Prisma.VerificationJobListRelationFilter
   campaign?: Prisma.XOR<Prisma.ScholarshipCampaignScalarRelationFilter, Prisma.ScholarshipCampaignWhereInput>
   documents?: Prisma.ApplicationDocumentListRelationFilter
 }, "id" | "id_organizationId">
 
 export type ScholarshipApplicationOrderByWithAggregationInput = {
+  awardedPaise?: Prisma.SortOrderInput | Prisma.SortOrder
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   campaignId?: Prisma.SortOrder
@@ -271,14 +319,17 @@ export type ScholarshipApplicationOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ScholarshipApplicationCountOrderByAggregateInput
+  _avg?: Prisma.ScholarshipApplicationAvgOrderByAggregateInput
   _max?: Prisma.ScholarshipApplicationMaxOrderByAggregateInput
   _min?: Prisma.ScholarshipApplicationMinOrderByAggregateInput
+  _sum?: Prisma.ScholarshipApplicationSumOrderByAggregateInput
 }
 
 export type ScholarshipApplicationScalarWhereWithAggregatesInput = {
   AND?: Prisma.ScholarshipApplicationScalarWhereWithAggregatesInput | Prisma.ScholarshipApplicationScalarWhereWithAggregatesInput[]
   OR?: Prisma.ScholarshipApplicationScalarWhereWithAggregatesInput[]
   NOT?: Prisma.ScholarshipApplicationScalarWhereWithAggregatesInput | Prisma.ScholarshipApplicationScalarWhereWithAggregatesInput[]
+  awardedPaise?: Prisma.BigIntNullableWithAggregatesFilter<"ScholarshipApplication"> | bigint | number | null
   id?: Prisma.UuidWithAggregatesFilter<"ScholarshipApplication"> | string
   organizationId?: Prisma.UuidWithAggregatesFilter<"ScholarshipApplication"> | string
   campaignId?: Prisma.UuidWithAggregatesFilter<"ScholarshipApplication"> | string
@@ -292,6 +343,7 @@ export type ScholarshipApplicationScalarWhereWithAggregatesInput = {
 }
 
 export type ScholarshipApplicationCreateInput = {
+  awardedPaise?: bigint | number | null
   id?: string
   applicantName: string
   applicantEmail: string
@@ -300,12 +352,14 @@ export type ScholarshipApplicationCreateInput = {
   submittedAt?: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  reviews?: Prisma.ApplicationReviewCreateNestedManyWithoutApplicationInput
   verificationJobs?: Prisma.VerificationJobCreateNestedManyWithoutApplicationInput
   campaign: Prisma.ScholarshipCampaignCreateNestedOneWithoutApplicationsInput
   documents?: Prisma.ApplicationDocumentCreateNestedManyWithoutApplicationInput
 }
 
 export type ScholarshipApplicationUncheckedCreateInput = {
+  awardedPaise?: bigint | number | null
   id?: string
   organizationId: string
   campaignId: string
@@ -316,11 +370,13 @@ export type ScholarshipApplicationUncheckedCreateInput = {
   submittedAt?: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  reviews?: Prisma.ApplicationReviewUncheckedCreateNestedManyWithoutApplicationInput
   verificationJobs?: Prisma.VerificationJobUncheckedCreateNestedManyWithoutApplicationInput
   documents?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutApplicationInput
 }
 
 export type ScholarshipApplicationUpdateInput = {
+  awardedPaise?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   applicantName?: Prisma.StringFieldUpdateOperationsInput | string
   applicantEmail?: Prisma.StringFieldUpdateOperationsInput | string
@@ -329,12 +385,14 @@ export type ScholarshipApplicationUpdateInput = {
   submittedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reviews?: Prisma.ApplicationReviewUpdateManyWithoutApplicationNestedInput
   verificationJobs?: Prisma.VerificationJobUpdateManyWithoutApplicationNestedInput
   campaign?: Prisma.ScholarshipCampaignUpdateOneRequiredWithoutApplicationsNestedInput
   documents?: Prisma.ApplicationDocumentUpdateManyWithoutApplicationNestedInput
 }
 
 export type ScholarshipApplicationUncheckedUpdateInput = {
+  awardedPaise?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   campaignId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -345,11 +403,13 @@ export type ScholarshipApplicationUncheckedUpdateInput = {
   submittedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reviews?: Prisma.ApplicationReviewUncheckedUpdateManyWithoutApplicationNestedInput
   verificationJobs?: Prisma.VerificationJobUncheckedUpdateManyWithoutApplicationNestedInput
   documents?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutApplicationNestedInput
 }
 
 export type ScholarshipApplicationCreateManyInput = {
+  awardedPaise?: bigint | number | null
   id?: string
   organizationId: string
   campaignId: string
@@ -363,6 +423,7 @@ export type ScholarshipApplicationCreateManyInput = {
 }
 
 export type ScholarshipApplicationUpdateManyMutationInput = {
+  awardedPaise?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   applicantName?: Prisma.StringFieldUpdateOperationsInput | string
   applicantEmail?: Prisma.StringFieldUpdateOperationsInput | string
@@ -374,6 +435,7 @@ export type ScholarshipApplicationUpdateManyMutationInput = {
 }
 
 export type ScholarshipApplicationUncheckedUpdateManyInput = {
+  awardedPaise?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   campaignId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -407,6 +469,7 @@ export type ScholarshipApplicationIdOrganizationIdCompoundUniqueInput = {
 }
 
 export type ScholarshipApplicationCountOrderByAggregateInput = {
+  awardedPaise?: Prisma.SortOrder
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   campaignId?: Prisma.SortOrder
@@ -419,7 +482,12 @@ export type ScholarshipApplicationCountOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
+export type ScholarshipApplicationAvgOrderByAggregateInput = {
+  awardedPaise?: Prisma.SortOrder
+}
+
 export type ScholarshipApplicationMaxOrderByAggregateInput = {
+  awardedPaise?: Prisma.SortOrder
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   campaignId?: Prisma.SortOrder
@@ -432,6 +500,7 @@ export type ScholarshipApplicationMaxOrderByAggregateInput = {
 }
 
 export type ScholarshipApplicationMinOrderByAggregateInput = {
+  awardedPaise?: Prisma.SortOrder
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   campaignId?: Prisma.SortOrder
@@ -441,6 +510,10 @@ export type ScholarshipApplicationMinOrderByAggregateInput = {
   submittedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type ScholarshipApplicationSumOrderByAggregateInput = {
+  awardedPaise?: Prisma.SortOrder
 }
 
 export type ScholarshipApplicationCreateNestedOneWithoutVerificationJobsInput = {
@@ -499,8 +572,18 @@ export type ScholarshipApplicationUncheckedUpdateManyWithoutCampaignNestedInput 
   deleteMany?: Prisma.ScholarshipApplicationScalarWhereInput | Prisma.ScholarshipApplicationScalarWhereInput[]
 }
 
-export type EnumApplicationStatusFieldUpdateOperationsInput = {
-  set?: $Enums.ApplicationStatus
+export type ScholarshipApplicationCreateNestedOneWithoutReviewsInput = {
+  create?: Prisma.XOR<Prisma.ScholarshipApplicationCreateWithoutReviewsInput, Prisma.ScholarshipApplicationUncheckedCreateWithoutReviewsInput>
+  connectOrCreate?: Prisma.ScholarshipApplicationCreateOrConnectWithoutReviewsInput
+  connect?: Prisma.ScholarshipApplicationWhereUniqueInput
+}
+
+export type ScholarshipApplicationUpdateOneRequiredWithoutReviewsNestedInput = {
+  create?: Prisma.XOR<Prisma.ScholarshipApplicationCreateWithoutReviewsInput, Prisma.ScholarshipApplicationUncheckedCreateWithoutReviewsInput>
+  connectOrCreate?: Prisma.ScholarshipApplicationCreateOrConnectWithoutReviewsInput
+  upsert?: Prisma.ScholarshipApplicationUpsertWithoutReviewsInput
+  connect?: Prisma.ScholarshipApplicationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ScholarshipApplicationUpdateToOneWithWhereWithoutReviewsInput, Prisma.ScholarshipApplicationUpdateWithoutReviewsInput>, Prisma.ScholarshipApplicationUncheckedUpdateWithoutReviewsInput>
 }
 
 export type ScholarshipApplicationCreateNestedOneWithoutDocumentsInput = {
@@ -518,6 +601,7 @@ export type ScholarshipApplicationUpdateOneRequiredWithoutDocumentsNestedInput =
 }
 
 export type ScholarshipApplicationCreateWithoutVerificationJobsInput = {
+  awardedPaise?: bigint | number | null
   id?: string
   applicantName: string
   applicantEmail: string
@@ -526,11 +610,13 @@ export type ScholarshipApplicationCreateWithoutVerificationJobsInput = {
   submittedAt?: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  reviews?: Prisma.ApplicationReviewCreateNestedManyWithoutApplicationInput
   campaign: Prisma.ScholarshipCampaignCreateNestedOneWithoutApplicationsInput
   documents?: Prisma.ApplicationDocumentCreateNestedManyWithoutApplicationInput
 }
 
 export type ScholarshipApplicationUncheckedCreateWithoutVerificationJobsInput = {
+  awardedPaise?: bigint | number | null
   id?: string
   organizationId: string
   campaignId: string
@@ -541,6 +627,7 @@ export type ScholarshipApplicationUncheckedCreateWithoutVerificationJobsInput = 
   submittedAt?: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  reviews?: Prisma.ApplicationReviewUncheckedCreateNestedManyWithoutApplicationInput
   documents?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutApplicationInput
 }
 
@@ -561,6 +648,7 @@ export type ScholarshipApplicationUpdateToOneWithWhereWithoutVerificationJobsInp
 }
 
 export type ScholarshipApplicationUpdateWithoutVerificationJobsInput = {
+  awardedPaise?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   applicantName?: Prisma.StringFieldUpdateOperationsInput | string
   applicantEmail?: Prisma.StringFieldUpdateOperationsInput | string
@@ -569,11 +657,13 @@ export type ScholarshipApplicationUpdateWithoutVerificationJobsInput = {
   submittedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reviews?: Prisma.ApplicationReviewUpdateManyWithoutApplicationNestedInput
   campaign?: Prisma.ScholarshipCampaignUpdateOneRequiredWithoutApplicationsNestedInput
   documents?: Prisma.ApplicationDocumentUpdateManyWithoutApplicationNestedInput
 }
 
 export type ScholarshipApplicationUncheckedUpdateWithoutVerificationJobsInput = {
+  awardedPaise?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   campaignId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -584,10 +674,12 @@ export type ScholarshipApplicationUncheckedUpdateWithoutVerificationJobsInput = 
   submittedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reviews?: Prisma.ApplicationReviewUncheckedUpdateManyWithoutApplicationNestedInput
   documents?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutApplicationNestedInput
 }
 
 export type ScholarshipApplicationCreateWithoutCampaignInput = {
+  awardedPaise?: bigint | number | null
   id?: string
   applicantName: string
   applicantEmail: string
@@ -596,11 +688,13 @@ export type ScholarshipApplicationCreateWithoutCampaignInput = {
   submittedAt?: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  reviews?: Prisma.ApplicationReviewCreateNestedManyWithoutApplicationInput
   verificationJobs?: Prisma.VerificationJobCreateNestedManyWithoutApplicationInput
   documents?: Prisma.ApplicationDocumentCreateNestedManyWithoutApplicationInput
 }
 
 export type ScholarshipApplicationUncheckedCreateWithoutCampaignInput = {
+  awardedPaise?: bigint | number | null
   id?: string
   applicantName: string
   applicantEmail: string
@@ -609,6 +703,7 @@ export type ScholarshipApplicationUncheckedCreateWithoutCampaignInput = {
   submittedAt?: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  reviews?: Prisma.ApplicationReviewUncheckedCreateNestedManyWithoutApplicationInput
   verificationJobs?: Prisma.VerificationJobUncheckedCreateNestedManyWithoutApplicationInput
   documents?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutApplicationInput
 }
@@ -643,6 +738,7 @@ export type ScholarshipApplicationScalarWhereInput = {
   AND?: Prisma.ScholarshipApplicationScalarWhereInput | Prisma.ScholarshipApplicationScalarWhereInput[]
   OR?: Prisma.ScholarshipApplicationScalarWhereInput[]
   NOT?: Prisma.ScholarshipApplicationScalarWhereInput | Prisma.ScholarshipApplicationScalarWhereInput[]
+  awardedPaise?: Prisma.BigIntNullableFilter<"ScholarshipApplication"> | bigint | number | null
   id?: Prisma.UuidFilter<"ScholarshipApplication"> | string
   organizationId?: Prisma.UuidFilter<"ScholarshipApplication"> | string
   campaignId?: Prisma.UuidFilter<"ScholarshipApplication"> | string
@@ -655,7 +751,8 @@ export type ScholarshipApplicationScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"ScholarshipApplication"> | Date | string
 }
 
-export type ScholarshipApplicationCreateWithoutDocumentsInput = {
+export type ScholarshipApplicationCreateWithoutReviewsInput = {
+  awardedPaise?: bigint | number | null
   id?: string
   applicantName: string
   applicantEmail: string
@@ -666,9 +763,11 @@ export type ScholarshipApplicationCreateWithoutDocumentsInput = {
   updatedAt?: Date | string
   verificationJobs?: Prisma.VerificationJobCreateNestedManyWithoutApplicationInput
   campaign: Prisma.ScholarshipCampaignCreateNestedOneWithoutApplicationsInput
+  documents?: Prisma.ApplicationDocumentCreateNestedManyWithoutApplicationInput
 }
 
-export type ScholarshipApplicationUncheckedCreateWithoutDocumentsInput = {
+export type ScholarshipApplicationUncheckedCreateWithoutReviewsInput = {
+  awardedPaise?: bigint | number | null
   id?: string
   organizationId: string
   campaignId: string
@@ -679,6 +778,85 @@ export type ScholarshipApplicationUncheckedCreateWithoutDocumentsInput = {
   submittedAt?: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  verificationJobs?: Prisma.VerificationJobUncheckedCreateNestedManyWithoutApplicationInput
+  documents?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutApplicationInput
+}
+
+export type ScholarshipApplicationCreateOrConnectWithoutReviewsInput = {
+  where: Prisma.ScholarshipApplicationWhereUniqueInput
+  create: Prisma.XOR<Prisma.ScholarshipApplicationCreateWithoutReviewsInput, Prisma.ScholarshipApplicationUncheckedCreateWithoutReviewsInput>
+}
+
+export type ScholarshipApplicationUpsertWithoutReviewsInput = {
+  update: Prisma.XOR<Prisma.ScholarshipApplicationUpdateWithoutReviewsInput, Prisma.ScholarshipApplicationUncheckedUpdateWithoutReviewsInput>
+  create: Prisma.XOR<Prisma.ScholarshipApplicationCreateWithoutReviewsInput, Prisma.ScholarshipApplicationUncheckedCreateWithoutReviewsInput>
+  where?: Prisma.ScholarshipApplicationWhereInput
+}
+
+export type ScholarshipApplicationUpdateToOneWithWhereWithoutReviewsInput = {
+  where?: Prisma.ScholarshipApplicationWhereInput
+  data: Prisma.XOR<Prisma.ScholarshipApplicationUpdateWithoutReviewsInput, Prisma.ScholarshipApplicationUncheckedUpdateWithoutReviewsInput>
+}
+
+export type ScholarshipApplicationUpdateWithoutReviewsInput = {
+  awardedPaise?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  applicantName?: Prisma.StringFieldUpdateOperationsInput | string
+  applicantEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  applicationData?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
+  submittedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  verificationJobs?: Prisma.VerificationJobUpdateManyWithoutApplicationNestedInput
+  campaign?: Prisma.ScholarshipCampaignUpdateOneRequiredWithoutApplicationsNestedInput
+  documents?: Prisma.ApplicationDocumentUpdateManyWithoutApplicationNestedInput
+}
+
+export type ScholarshipApplicationUncheckedUpdateWithoutReviewsInput = {
+  awardedPaise?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  campaignId?: Prisma.StringFieldUpdateOperationsInput | string
+  applicantName?: Prisma.StringFieldUpdateOperationsInput | string
+  applicantEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  applicationData?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  status?: Prisma.EnumApplicationStatusFieldUpdateOperationsInput | $Enums.ApplicationStatus
+  submittedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  verificationJobs?: Prisma.VerificationJobUncheckedUpdateManyWithoutApplicationNestedInput
+  documents?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutApplicationNestedInput
+}
+
+export type ScholarshipApplicationCreateWithoutDocumentsInput = {
+  awardedPaise?: bigint | number | null
+  id?: string
+  applicantName: string
+  applicantEmail: string
+  applicationData: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  status?: $Enums.ApplicationStatus
+  submittedAt?: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  reviews?: Prisma.ApplicationReviewCreateNestedManyWithoutApplicationInput
+  verificationJobs?: Prisma.VerificationJobCreateNestedManyWithoutApplicationInput
+  campaign: Prisma.ScholarshipCampaignCreateNestedOneWithoutApplicationsInput
+}
+
+export type ScholarshipApplicationUncheckedCreateWithoutDocumentsInput = {
+  awardedPaise?: bigint | number | null
+  id?: string
+  organizationId: string
+  campaignId: string
+  applicantName: string
+  applicantEmail: string
+  applicationData: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  status?: $Enums.ApplicationStatus
+  submittedAt?: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  reviews?: Prisma.ApplicationReviewUncheckedCreateNestedManyWithoutApplicationInput
   verificationJobs?: Prisma.VerificationJobUncheckedCreateNestedManyWithoutApplicationInput
 }
 
@@ -699,6 +877,7 @@ export type ScholarshipApplicationUpdateToOneWithWhereWithoutDocumentsInput = {
 }
 
 export type ScholarshipApplicationUpdateWithoutDocumentsInput = {
+  awardedPaise?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   applicantName?: Prisma.StringFieldUpdateOperationsInput | string
   applicantEmail?: Prisma.StringFieldUpdateOperationsInput | string
@@ -707,11 +886,13 @@ export type ScholarshipApplicationUpdateWithoutDocumentsInput = {
   submittedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reviews?: Prisma.ApplicationReviewUpdateManyWithoutApplicationNestedInput
   verificationJobs?: Prisma.VerificationJobUpdateManyWithoutApplicationNestedInput
   campaign?: Prisma.ScholarshipCampaignUpdateOneRequiredWithoutApplicationsNestedInput
 }
 
 export type ScholarshipApplicationUncheckedUpdateWithoutDocumentsInput = {
+  awardedPaise?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   campaignId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -722,10 +903,12 @@ export type ScholarshipApplicationUncheckedUpdateWithoutDocumentsInput = {
   submittedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reviews?: Prisma.ApplicationReviewUncheckedUpdateManyWithoutApplicationNestedInput
   verificationJobs?: Prisma.VerificationJobUncheckedUpdateManyWithoutApplicationNestedInput
 }
 
 export type ScholarshipApplicationCreateManyCampaignInput = {
+  awardedPaise?: bigint | number | null
   id?: string
   applicantName: string
   applicantEmail: string
@@ -737,6 +920,7 @@ export type ScholarshipApplicationCreateManyCampaignInput = {
 }
 
 export type ScholarshipApplicationUpdateWithoutCampaignInput = {
+  awardedPaise?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   applicantName?: Prisma.StringFieldUpdateOperationsInput | string
   applicantEmail?: Prisma.StringFieldUpdateOperationsInput | string
@@ -745,11 +929,13 @@ export type ScholarshipApplicationUpdateWithoutCampaignInput = {
   submittedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reviews?: Prisma.ApplicationReviewUpdateManyWithoutApplicationNestedInput
   verificationJobs?: Prisma.VerificationJobUpdateManyWithoutApplicationNestedInput
   documents?: Prisma.ApplicationDocumentUpdateManyWithoutApplicationNestedInput
 }
 
 export type ScholarshipApplicationUncheckedUpdateWithoutCampaignInput = {
+  awardedPaise?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   applicantName?: Prisma.StringFieldUpdateOperationsInput | string
   applicantEmail?: Prisma.StringFieldUpdateOperationsInput | string
@@ -758,11 +944,13 @@ export type ScholarshipApplicationUncheckedUpdateWithoutCampaignInput = {
   submittedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reviews?: Prisma.ApplicationReviewUncheckedUpdateManyWithoutApplicationNestedInput
   verificationJobs?: Prisma.VerificationJobUncheckedUpdateManyWithoutApplicationNestedInput
   documents?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutApplicationNestedInput
 }
 
 export type ScholarshipApplicationUncheckedUpdateManyWithoutCampaignInput = {
+  awardedPaise?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   applicantName?: Prisma.StringFieldUpdateOperationsInput | string
   applicantEmail?: Prisma.StringFieldUpdateOperationsInput | string
@@ -779,11 +967,13 @@ export type ScholarshipApplicationUncheckedUpdateManyWithoutCampaignInput = {
  */
 
 export type ScholarshipApplicationCountOutputType = {
+  reviews: number
   verificationJobs: number
   documents: number
 }
 
 export type ScholarshipApplicationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  reviews?: boolean | ScholarshipApplicationCountOutputTypeCountReviewsArgs
   verificationJobs?: boolean | ScholarshipApplicationCountOutputTypeCountVerificationJobsArgs
   documents?: boolean | ScholarshipApplicationCountOutputTypeCountDocumentsArgs
 }
@@ -796,6 +986,13 @@ export type ScholarshipApplicationCountOutputTypeDefaultArgs<ExtArgs extends run
    * Select specific fields to fetch from the ScholarshipApplicationCountOutputType
    */
   select?: Prisma.ScholarshipApplicationCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ScholarshipApplicationCountOutputType without action
+ */
+export type ScholarshipApplicationCountOutputTypeCountReviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ApplicationReviewWhereInput
 }
 
 /**
@@ -814,6 +1011,7 @@ export type ScholarshipApplicationCountOutputTypeCountDocumentsArgs<ExtArgs exte
 
 
 export type ScholarshipApplicationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  awardedPaise?: boolean
   id?: boolean
   organizationId?: boolean
   campaignId?: boolean
@@ -824,6 +1022,7 @@ export type ScholarshipApplicationSelect<ExtArgs extends runtime.Types.Extension
   submittedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  reviews?: boolean | Prisma.ScholarshipApplication$reviewsArgs<ExtArgs>
   verificationJobs?: boolean | Prisma.ScholarshipApplication$verificationJobsArgs<ExtArgs>
   campaign?: boolean | Prisma.ScholarshipCampaignDefaultArgs<ExtArgs>
   documents?: boolean | Prisma.ScholarshipApplication$documentsArgs<ExtArgs>
@@ -831,6 +1030,7 @@ export type ScholarshipApplicationSelect<ExtArgs extends runtime.Types.Extension
 }, ExtArgs["result"]["scholarshipApplication"]>
 
 export type ScholarshipApplicationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  awardedPaise?: boolean
   id?: boolean
   organizationId?: boolean
   campaignId?: boolean
@@ -845,6 +1045,7 @@ export type ScholarshipApplicationSelectCreateManyAndReturn<ExtArgs extends runt
 }, ExtArgs["result"]["scholarshipApplication"]>
 
 export type ScholarshipApplicationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  awardedPaise?: boolean
   id?: boolean
   organizationId?: boolean
   campaignId?: boolean
@@ -859,6 +1060,7 @@ export type ScholarshipApplicationSelectUpdateManyAndReturn<ExtArgs extends runt
 }, ExtArgs["result"]["scholarshipApplication"]>
 
 export type ScholarshipApplicationSelectScalar = {
+  awardedPaise?: boolean
   id?: boolean
   organizationId?: boolean
   campaignId?: boolean
@@ -871,8 +1073,9 @@ export type ScholarshipApplicationSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ScholarshipApplicationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "campaignId" | "applicantName" | "applicantEmail" | "applicationData" | "status" | "submittedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["scholarshipApplication"]>
+export type ScholarshipApplicationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"awardedPaise" | "id" | "organizationId" | "campaignId" | "applicantName" | "applicantEmail" | "applicationData" | "status" | "submittedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["scholarshipApplication"]>
 export type ScholarshipApplicationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  reviews?: boolean | Prisma.ScholarshipApplication$reviewsArgs<ExtArgs>
   verificationJobs?: boolean | Prisma.ScholarshipApplication$verificationJobsArgs<ExtArgs>
   campaign?: boolean | Prisma.ScholarshipCampaignDefaultArgs<ExtArgs>
   documents?: boolean | Prisma.ScholarshipApplication$documentsArgs<ExtArgs>
@@ -888,11 +1091,13 @@ export type ScholarshipApplicationIncludeUpdateManyAndReturn<ExtArgs extends run
 export type $ScholarshipApplicationPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "ScholarshipApplication"
   objects: {
+    reviews: Prisma.$ApplicationReviewPayload<ExtArgs>[]
     verificationJobs: Prisma.$VerificationJobPayload<ExtArgs>[]
     campaign: Prisma.$ScholarshipCampaignPayload<ExtArgs>
     documents: Prisma.$ApplicationDocumentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
+    awardedPaise: bigint | null
     id: string
     organizationId: string
     campaignId: string
@@ -986,8 +1191,8 @@ export interface ScholarshipApplicationDelegate<ExtArgs extends runtime.Types.Ex
    * // Get first 10 ScholarshipApplications
    * const scholarshipApplications = await prisma.scholarshipApplication.findMany({ take: 10 })
    * 
-   * // Only select the `id`
-   * const scholarshipApplicationWithIdOnly = await prisma.scholarshipApplication.findMany({ select: { id: true } })
+   * // Only select the `awardedPaise`
+   * const scholarshipApplicationWithAwardedPaiseOnly = await prisma.scholarshipApplication.findMany({ select: { awardedPaise: true } })
    * 
    */
   findMany<T extends ScholarshipApplicationFindManyArgs>(args?: Prisma.SelectSubset<T, ScholarshipApplicationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ScholarshipApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -1031,9 +1236,9 @@ export interface ScholarshipApplicationDelegate<ExtArgs extends runtime.Types.Ex
    *   ]
    * })
    * 
-   * // Create many ScholarshipApplications and only return the `id`
-   * const scholarshipApplicationWithIdOnly = await prisma.scholarshipApplication.createManyAndReturn({
-   *   select: { id: true },
+   * // Create many ScholarshipApplications and only return the `awardedPaise`
+   * const scholarshipApplicationWithAwardedPaiseOnly = await prisma.scholarshipApplication.createManyAndReturn({
+   *   select: { awardedPaise: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -1122,9 +1327,9 @@ export interface ScholarshipApplicationDelegate<ExtArgs extends runtime.Types.Ex
    *   ]
    * })
    * 
-   * // Update zero or more ScholarshipApplications and only return the `id`
-   * const scholarshipApplicationWithIdOnly = await prisma.scholarshipApplication.updateManyAndReturn({
-   *   select: { id: true },
+   * // Update zero or more ScholarshipApplications and only return the `awardedPaise`
+   * const scholarshipApplicationWithAwardedPaiseOnly = await prisma.scholarshipApplication.updateManyAndReturn({
+   *   select: { awardedPaise: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -1297,6 +1502,7 @@ readonly fields: ScholarshipApplicationFieldRefs;
  */
 export interface Prisma__ScholarshipApplicationClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  reviews<T extends Prisma.ScholarshipApplication$reviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ScholarshipApplication$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApplicationReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   verificationJobs<T extends Prisma.ScholarshipApplication$verificationJobsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ScholarshipApplication$verificationJobsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VerificationJobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   campaign<T extends Prisma.ScholarshipCampaignDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ScholarshipCampaignDefaultArgs<ExtArgs>>): Prisma.Prisma__ScholarshipCampaignClient<runtime.Types.Result.GetResult<Prisma.$ScholarshipCampaignPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   documents<T extends Prisma.ScholarshipApplication$documentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ScholarshipApplication$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApplicationDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1329,6 +1535,7 @@ export interface Prisma__ScholarshipApplicationClient<T, Null = never, ExtArgs e
  * Fields of the ScholarshipApplication model
  */
 export interface ScholarshipApplicationFieldRefs {
+  readonly awardedPaise: Prisma.FieldRef<"ScholarshipApplication", 'BigInt'>
   readonly id: Prisma.FieldRef<"ScholarshipApplication", 'String'>
   readonly organizationId: Prisma.FieldRef<"ScholarshipApplication", 'String'>
   readonly campaignId: Prisma.FieldRef<"ScholarshipApplication", 'String'>
@@ -1737,6 +1944,30 @@ export type ScholarshipApplicationDeleteManyArgs<ExtArgs extends runtime.Types.E
    * Limit how many ScholarshipApplications to delete.
    */
   limit?: number
+}
+
+/**
+ * ScholarshipApplication.reviews
+ */
+export type ScholarshipApplication$reviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ApplicationReview
+   */
+  select?: Prisma.ApplicationReviewSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ApplicationReview
+   */
+  omit?: Prisma.ApplicationReviewOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ApplicationReviewInclude<ExtArgs> | null
+  where?: Prisma.ApplicationReviewWhereInput
+  orderBy?: Prisma.ApplicationReviewOrderByWithRelationInput | Prisma.ApplicationReviewOrderByWithRelationInput[]
+  cursor?: Prisma.ApplicationReviewWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ApplicationReviewScalarFieldEnum | Prisma.ApplicationReviewScalarFieldEnum[]
 }
 
 /**

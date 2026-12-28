@@ -27,14 +27,17 @@ export type AggregateScholarshipCampaign = {
 }
 
 export type ScholarshipCampaignAvgAggregateOutputType = {
+  allocatedPaise: number | null
   budgetPaise: number | null
 }
 
 export type ScholarshipCampaignSumAggregateOutputType = {
+  allocatedPaise: bigint | null
   budgetPaise: bigint | null
 }
 
 export type ScholarshipCampaignMinAggregateOutputType = {
+  allocatedPaise: bigint | null
   id: string | null
   organizationId: string | null
   createdById: string | null
@@ -50,6 +53,7 @@ export type ScholarshipCampaignMinAggregateOutputType = {
 }
 
 export type ScholarshipCampaignMaxAggregateOutputType = {
+  allocatedPaise: bigint | null
   id: string | null
   organizationId: string | null
   createdById: string | null
@@ -65,6 +69,7 @@ export type ScholarshipCampaignMaxAggregateOutputType = {
 }
 
 export type ScholarshipCampaignCountAggregateOutputType = {
+  allocatedPaise: number
   id: number
   organizationId: number
   createdById: number
@@ -84,14 +89,17 @@ export type ScholarshipCampaignCountAggregateOutputType = {
 
 
 export type ScholarshipCampaignAvgAggregateInputType = {
+  allocatedPaise?: true
   budgetPaise?: true
 }
 
 export type ScholarshipCampaignSumAggregateInputType = {
+  allocatedPaise?: true
   budgetPaise?: true
 }
 
 export type ScholarshipCampaignMinAggregateInputType = {
+  allocatedPaise?: true
   id?: true
   organizationId?: true
   createdById?: true
@@ -107,6 +115,7 @@ export type ScholarshipCampaignMinAggregateInputType = {
 }
 
 export type ScholarshipCampaignMaxAggregateInputType = {
+  allocatedPaise?: true
   id?: true
   organizationId?: true
   createdById?: true
@@ -122,6 +131,7 @@ export type ScholarshipCampaignMaxAggregateInputType = {
 }
 
 export type ScholarshipCampaignCountAggregateInputType = {
+  allocatedPaise?: true
   id?: true
   organizationId?: true
   createdById?: true
@@ -226,6 +236,7 @@ export type ScholarshipCampaignGroupByArgs<ExtArgs extends runtime.Types.Extensi
 }
 
 export type ScholarshipCampaignGroupByOutputType = {
+  allocatedPaise: bigint
   id: string
   organizationId: string
   createdById: string
@@ -266,6 +277,7 @@ export type ScholarshipCampaignWhereInput = {
   AND?: Prisma.ScholarshipCampaignWhereInput | Prisma.ScholarshipCampaignWhereInput[]
   OR?: Prisma.ScholarshipCampaignWhereInput[]
   NOT?: Prisma.ScholarshipCampaignWhereInput | Prisma.ScholarshipCampaignWhereInput[]
+  allocatedPaise?: Prisma.BigIntFilter<"ScholarshipCampaign"> | bigint | number
   id?: Prisma.UuidFilter<"ScholarshipCampaign"> | string
   organizationId?: Prisma.UuidFilter<"ScholarshipCampaign"> | string
   createdById?: Prisma.UuidFilter<"ScholarshipCampaign"> | string
@@ -286,6 +298,7 @@ export type ScholarshipCampaignWhereInput = {
 }
 
 export type ScholarshipCampaignOrderByWithRelationInput = {
+  allocatedPaise?: Prisma.SortOrder
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
@@ -311,6 +324,7 @@ export type ScholarshipCampaignWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.ScholarshipCampaignWhereInput | Prisma.ScholarshipCampaignWhereInput[]
   OR?: Prisma.ScholarshipCampaignWhereInput[]
   NOT?: Prisma.ScholarshipCampaignWhereInput | Prisma.ScholarshipCampaignWhereInput[]
+  allocatedPaise?: Prisma.BigIntFilter<"ScholarshipCampaign"> | bigint | number
   organizationId?: Prisma.UuidFilter<"ScholarshipCampaign"> | string
   createdById?: Prisma.UuidFilter<"ScholarshipCampaign"> | string
   title?: Prisma.StringFilter<"ScholarshipCampaign"> | string
@@ -330,6 +344,7 @@ export type ScholarshipCampaignWhereUniqueInput = Prisma.AtLeast<{
 }, "id" | "id_organizationId">
 
 export type ScholarshipCampaignOrderByWithAggregationInput = {
+  allocatedPaise?: Prisma.SortOrder
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
@@ -355,6 +370,7 @@ export type ScholarshipCampaignScalarWhereWithAggregatesInput = {
   AND?: Prisma.ScholarshipCampaignScalarWhereWithAggregatesInput | Prisma.ScholarshipCampaignScalarWhereWithAggregatesInput[]
   OR?: Prisma.ScholarshipCampaignScalarWhereWithAggregatesInput[]
   NOT?: Prisma.ScholarshipCampaignScalarWhereWithAggregatesInput | Prisma.ScholarshipCampaignScalarWhereWithAggregatesInput[]
+  allocatedPaise?: Prisma.BigIntWithAggregatesFilter<"ScholarshipCampaign"> | bigint | number
   id?: Prisma.UuidWithAggregatesFilter<"ScholarshipCampaign"> | string
   organizationId?: Prisma.UuidWithAggregatesFilter<"ScholarshipCampaign"> | string
   createdById?: Prisma.UuidWithAggregatesFilter<"ScholarshipCampaign"> | string
@@ -372,6 +388,7 @@ export type ScholarshipCampaignScalarWhereWithAggregatesInput = {
 }
 
 export type ScholarshipCampaignCreateInput = {
+  allocatedPaise?: bigint | number
   id?: string
   title: string
   description: string
@@ -390,6 +407,7 @@ export type ScholarshipCampaignCreateInput = {
 }
 
 export type ScholarshipCampaignUncheckedCreateInput = {
+  allocatedPaise?: bigint | number
   id?: string
   organizationId: string
   createdById: string
@@ -408,6 +426,7 @@ export type ScholarshipCampaignUncheckedCreateInput = {
 }
 
 export type ScholarshipCampaignUpdateInput = {
+  allocatedPaise?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
@@ -426,6 +445,7 @@ export type ScholarshipCampaignUpdateInput = {
 }
 
 export type ScholarshipCampaignUncheckedUpdateInput = {
+  allocatedPaise?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
@@ -444,6 +464,7 @@ export type ScholarshipCampaignUncheckedUpdateInput = {
 }
 
 export type ScholarshipCampaignCreateManyInput = {
+  allocatedPaise?: bigint | number
   id?: string
   organizationId: string
   createdById: string
@@ -461,6 +482,7 @@ export type ScholarshipCampaignCreateManyInput = {
 }
 
 export type ScholarshipCampaignUpdateManyMutationInput = {
+  allocatedPaise?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
@@ -476,6 +498,7 @@ export type ScholarshipCampaignUpdateManyMutationInput = {
 }
 
 export type ScholarshipCampaignUncheckedUpdateManyInput = {
+  allocatedPaise?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
@@ -516,6 +539,7 @@ export type ScholarshipCampaignIdOrganizationIdCompoundUniqueInput = {
 }
 
 export type ScholarshipCampaignCountOrderByAggregateInput = {
+  allocatedPaise?: Prisma.SortOrder
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
@@ -533,10 +557,12 @@ export type ScholarshipCampaignCountOrderByAggregateInput = {
 }
 
 export type ScholarshipCampaignAvgOrderByAggregateInput = {
+  allocatedPaise?: Prisma.SortOrder
   budgetPaise?: Prisma.SortOrder
 }
 
 export type ScholarshipCampaignMaxOrderByAggregateInput = {
+  allocatedPaise?: Prisma.SortOrder
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
@@ -552,6 +578,7 @@ export type ScholarshipCampaignMaxOrderByAggregateInput = {
 }
 
 export type ScholarshipCampaignMinOrderByAggregateInput = {
+  allocatedPaise?: Prisma.SortOrder
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
@@ -567,6 +594,7 @@ export type ScholarshipCampaignMinOrderByAggregateInput = {
 }
 
 export type ScholarshipCampaignSumOrderByAggregateInput = {
+  allocatedPaise?: Prisma.SortOrder
   budgetPaise?: Prisma.SortOrder
 }
 
@@ -695,6 +723,7 @@ export type ScholarshipCampaignUpdateOneRequiredWithoutApplicationsNestedInput =
 }
 
 export type ScholarshipCampaignCreateWithoutCreatedByInput = {
+  allocatedPaise?: bigint | number
   id?: string
   title: string
   description: string
@@ -712,6 +741,7 @@ export type ScholarshipCampaignCreateWithoutCreatedByInput = {
 }
 
 export type ScholarshipCampaignUncheckedCreateWithoutCreatedByInput = {
+  allocatedPaise?: bigint | number
   id?: string
   organizationId: string
   title: string
@@ -758,6 +788,7 @@ export type ScholarshipCampaignScalarWhereInput = {
   AND?: Prisma.ScholarshipCampaignScalarWhereInput | Prisma.ScholarshipCampaignScalarWhereInput[]
   OR?: Prisma.ScholarshipCampaignScalarWhereInput[]
   NOT?: Prisma.ScholarshipCampaignScalarWhereInput | Prisma.ScholarshipCampaignScalarWhereInput[]
+  allocatedPaise?: Prisma.BigIntFilter<"ScholarshipCampaign"> | bigint | number
   id?: Prisma.UuidFilter<"ScholarshipCampaign"> | string
   organizationId?: Prisma.UuidFilter<"ScholarshipCampaign"> | string
   createdById?: Prisma.UuidFilter<"ScholarshipCampaign"> | string
@@ -775,6 +806,7 @@ export type ScholarshipCampaignScalarWhereInput = {
 }
 
 export type ScholarshipCampaignCreateWithoutOrganizationInput = {
+  allocatedPaise?: bigint | number
   id?: string
   title: string
   description: string
@@ -792,6 +824,7 @@ export type ScholarshipCampaignCreateWithoutOrganizationInput = {
 }
 
 export type ScholarshipCampaignUncheckedCreateWithoutOrganizationInput = {
+  allocatedPaise?: bigint | number
   id?: string
   createdById: string
   title: string
@@ -835,6 +868,7 @@ export type ScholarshipCampaignUpdateManyWithWhereWithoutOrganizationInput = {
 }
 
 export type ScholarshipCampaignCreateWithoutApplicationsInput = {
+  allocatedPaise?: bigint | number
   id?: string
   title: string
   description: string
@@ -852,6 +886,7 @@ export type ScholarshipCampaignCreateWithoutApplicationsInput = {
 }
 
 export type ScholarshipCampaignUncheckedCreateWithoutApplicationsInput = {
+  allocatedPaise?: bigint | number
   id?: string
   organizationId: string
   createdById: string
@@ -885,6 +920,7 @@ export type ScholarshipCampaignUpdateToOneWithWhereWithoutApplicationsInput = {
 }
 
 export type ScholarshipCampaignUpdateWithoutApplicationsInput = {
+  allocatedPaise?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
@@ -902,6 +938,7 @@ export type ScholarshipCampaignUpdateWithoutApplicationsInput = {
 }
 
 export type ScholarshipCampaignUncheckedUpdateWithoutApplicationsInput = {
+  allocatedPaise?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
@@ -919,6 +956,7 @@ export type ScholarshipCampaignUncheckedUpdateWithoutApplicationsInput = {
 }
 
 export type ScholarshipCampaignCreateManyCreatedByInput = {
+  allocatedPaise?: bigint | number
   id?: string
   organizationId: string
   title: string
@@ -935,6 +973,7 @@ export type ScholarshipCampaignCreateManyCreatedByInput = {
 }
 
 export type ScholarshipCampaignUpdateWithoutCreatedByInput = {
+  allocatedPaise?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
@@ -952,6 +991,7 @@ export type ScholarshipCampaignUpdateWithoutCreatedByInput = {
 }
 
 export type ScholarshipCampaignUncheckedUpdateWithoutCreatedByInput = {
+  allocatedPaise?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -969,6 +1009,7 @@ export type ScholarshipCampaignUncheckedUpdateWithoutCreatedByInput = {
 }
 
 export type ScholarshipCampaignUncheckedUpdateManyWithoutCreatedByInput = {
+  allocatedPaise?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -985,6 +1026,7 @@ export type ScholarshipCampaignUncheckedUpdateManyWithoutCreatedByInput = {
 }
 
 export type ScholarshipCampaignCreateManyOrganizationInput = {
+  allocatedPaise?: bigint | number
   id?: string
   createdById: string
   title: string
@@ -1001,6 +1043,7 @@ export type ScholarshipCampaignCreateManyOrganizationInput = {
 }
 
 export type ScholarshipCampaignUpdateWithoutOrganizationInput = {
+  allocatedPaise?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1018,6 +1061,7 @@ export type ScholarshipCampaignUpdateWithoutOrganizationInput = {
 }
 
 export type ScholarshipCampaignUncheckedUpdateWithoutOrganizationInput = {
+  allocatedPaise?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   id?: Prisma.StringFieldUpdateOperationsInput | string
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1035,6 +1079,7 @@ export type ScholarshipCampaignUncheckedUpdateWithoutOrganizationInput = {
 }
 
 export type ScholarshipCampaignUncheckedUpdateManyWithoutOrganizationInput = {
+  allocatedPaise?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   id?: Prisma.StringFieldUpdateOperationsInput | string
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1082,6 +1127,7 @@ export type ScholarshipCampaignCountOutputTypeCountApplicationsArgs<ExtArgs exte
 
 
 export type ScholarshipCampaignSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  allocatedPaise?: boolean
   id?: boolean
   organizationId?: boolean
   createdById?: boolean
@@ -1103,6 +1149,7 @@ export type ScholarshipCampaignSelect<ExtArgs extends runtime.Types.Extensions.I
 }, ExtArgs["result"]["scholarshipCampaign"]>
 
 export type ScholarshipCampaignSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  allocatedPaise?: boolean
   id?: boolean
   organizationId?: boolean
   createdById?: boolean
@@ -1122,6 +1169,7 @@ export type ScholarshipCampaignSelectCreateManyAndReturn<ExtArgs extends runtime
 }, ExtArgs["result"]["scholarshipCampaign"]>
 
 export type ScholarshipCampaignSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  allocatedPaise?: boolean
   id?: boolean
   organizationId?: boolean
   createdById?: boolean
@@ -1141,6 +1189,7 @@ export type ScholarshipCampaignSelectUpdateManyAndReturn<ExtArgs extends runtime
 }, ExtArgs["result"]["scholarshipCampaign"]>
 
 export type ScholarshipCampaignSelectScalar = {
+  allocatedPaise?: boolean
   id?: boolean
   organizationId?: boolean
   createdById?: boolean
@@ -1157,7 +1206,7 @@ export type ScholarshipCampaignSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ScholarshipCampaignOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "createdById" | "title" | "description" | "budgetPaise" | "currency" | "eligibilityRules" | "requiredDocuments" | "status" | "opensAt" | "closesAt" | "createdAt" | "updatedAt", ExtArgs["result"]["scholarshipCampaign"]>
+export type ScholarshipCampaignOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"allocatedPaise" | "id" | "organizationId" | "createdById" | "title" | "description" | "budgetPaise" | "currency" | "eligibilityRules" | "requiredDocuments" | "status" | "opensAt" | "closesAt" | "createdAt" | "updatedAt", ExtArgs["result"]["scholarshipCampaign"]>
 export type ScholarshipCampaignInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1181,6 +1230,7 @@ export type $ScholarshipCampaignPayload<ExtArgs extends runtime.Types.Extensions
     applications: Prisma.$ScholarshipApplicationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
+    allocatedPaise: bigint
     id: string
     organizationId: string
     createdById: string
@@ -1278,8 +1328,8 @@ export interface ScholarshipCampaignDelegate<ExtArgs extends runtime.Types.Exten
    * // Get first 10 ScholarshipCampaigns
    * const scholarshipCampaigns = await prisma.scholarshipCampaign.findMany({ take: 10 })
    * 
-   * // Only select the `id`
-   * const scholarshipCampaignWithIdOnly = await prisma.scholarshipCampaign.findMany({ select: { id: true } })
+   * // Only select the `allocatedPaise`
+   * const scholarshipCampaignWithAllocatedPaiseOnly = await prisma.scholarshipCampaign.findMany({ select: { allocatedPaise: true } })
    * 
    */
   findMany<T extends ScholarshipCampaignFindManyArgs>(args?: Prisma.SelectSubset<T, ScholarshipCampaignFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ScholarshipCampaignPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -1323,9 +1373,9 @@ export interface ScholarshipCampaignDelegate<ExtArgs extends runtime.Types.Exten
    *   ]
    * })
    * 
-   * // Create many ScholarshipCampaigns and only return the `id`
-   * const scholarshipCampaignWithIdOnly = await prisma.scholarshipCampaign.createManyAndReturn({
-   *   select: { id: true },
+   * // Create many ScholarshipCampaigns and only return the `allocatedPaise`
+   * const scholarshipCampaignWithAllocatedPaiseOnly = await prisma.scholarshipCampaign.createManyAndReturn({
+   *   select: { allocatedPaise: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -1414,9 +1464,9 @@ export interface ScholarshipCampaignDelegate<ExtArgs extends runtime.Types.Exten
    *   ]
    * })
    * 
-   * // Update zero or more ScholarshipCampaigns and only return the `id`
-   * const scholarshipCampaignWithIdOnly = await prisma.scholarshipCampaign.updateManyAndReturn({
-   *   select: { id: true },
+   * // Update zero or more ScholarshipCampaigns and only return the `allocatedPaise`
+   * const scholarshipCampaignWithAllocatedPaiseOnly = await prisma.scholarshipCampaign.updateManyAndReturn({
+   *   select: { allocatedPaise: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -1621,6 +1671,7 @@ export interface Prisma__ScholarshipCampaignClient<T, Null = never, ExtArgs exte
  * Fields of the ScholarshipCampaign model
  */
 export interface ScholarshipCampaignFieldRefs {
+  readonly allocatedPaise: Prisma.FieldRef<"ScholarshipCampaign", 'BigInt'>
   readonly id: Prisma.FieldRef<"ScholarshipCampaign", 'String'>
   readonly organizationId: Prisma.FieldRef<"ScholarshipCampaign", 'String'>
   readonly createdById: Prisma.FieldRef<"ScholarshipCampaign", 'String'>

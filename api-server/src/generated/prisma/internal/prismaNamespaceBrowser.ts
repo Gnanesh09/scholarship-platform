@@ -58,6 +58,7 @@ export const ModelName = {
   ApiKey: 'ApiKey',
   ApiUsageEvent: 'ApiUsageEvent',
   ScholarshipCampaign: 'ScholarshipCampaign',
+  ApplicationReview: 'ApplicationReview',
   ScholarshipApplication: 'ScholarshipApplication',
   ApplicationDocument: 'ApplicationDocument'
 } as const
@@ -174,6 +175,7 @@ export type ApiUsageEventScalarFieldEnum = (typeof ApiUsageEventScalarFieldEnum)
 
 
 export const ScholarshipCampaignScalarFieldEnum = {
+  allocatedPaise: 'allocatedPaise',
   id: 'id',
   organizationId: 'organizationId',
   createdById: 'createdById',
@@ -193,7 +195,24 @@ export const ScholarshipCampaignScalarFieldEnum = {
 export type ScholarshipCampaignScalarFieldEnum = (typeof ScholarshipCampaignScalarFieldEnum)[keyof typeof ScholarshipCampaignScalarFieldEnum]
 
 
+export const ApplicationReviewScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  applicationId: 'applicationId',
+  reviewerId: 'reviewerId',
+  decision: 'decision',
+  remarks: 'remarks',
+  awardedPaise: 'awardedPaise',
+  previousStatus: 'previousStatus',
+  newStatus: 'newStatus',
+  createdAt: 'createdAt'
+} as const
+
+export type ApplicationReviewScalarFieldEnum = (typeof ApplicationReviewScalarFieldEnum)[keyof typeof ApplicationReviewScalarFieldEnum]
+
+
 export const ScholarshipApplicationScalarFieldEnum = {
+  awardedPaise: 'awardedPaise',
   id: 'id',
   organizationId: 'organizationId',
   campaignId: 'campaignId',

@@ -67,3 +67,12 @@ export const ApplicationStatus = {
 } as const
 
 export type ApplicationStatus = (typeof ApplicationStatus)[keyof typeof ApplicationStatus]
+
+
+export const ReviewDecision = {
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  NEEDS_INFORMATION: 'NEEDS_INFORMATION'
+} as const
+
+export type ReviewDecision = (typeof ReviewDecision)[keyof typeof ReviewDecision]

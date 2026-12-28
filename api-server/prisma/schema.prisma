@@ -49,6 +49,12 @@ enum ApplicationStatus {
   WITHDRAWN
 }
 
+enum ReviewDecision {
+  APPROVED
+  REJECTED
+  NEEDS_INFORMATION
+}
+
 model VerificationJob {
   id             String @id @default(uuid()) @db.Uuid
   organizationId String @db.Uuid
@@ -84,13 +90,14 @@ model VerificationJob {
 }
 
 model User {
-  verificationJobs VerificationJob[]
-  id               String            @id @default(uuid()) @db.Uuid
-  name             String
-  email            String            @unique
-  passwordHash     String
-  platformRole     PlatformRole      @default(USER)
-  isActive         Boolean           @default(true)
+  applicationReviews ApplicationReview[]
+  verificationJobs   VerificationJob[]
+  id                 String              @id @default(uuid()) @db.Uuid
+  name               String
+  email              String              @unique
+  passwordHash       String
+  platformRole       PlatformRole        @default(USER)
+  isActive           Boolean             @default(true)
 
   memberships    OrganizationMember[]
   createdApiKeys ApiKey[]              @relation("ApiKeyCreator")
@@ -185,6 +192,7 @@ model ApiUsageEvent {
 }
 
 model ScholarshipCampaign {
+  allocatedPaise BigInt @default(0)
   id             String @id @default(uuid()) @db.Uuid
   organizationId String @db.Uuid
   createdById    String @db.Uuid
@@ -216,11 +224,36 @@ model ScholarshipCampaign {
   @@map("scholarship_campaigns")
 }
 
+model ApplicationReview {
+  id             String @id @default(uuid()) @db.Uuid
+  organizationId String @db.Uuid
+  applicationId  String @db.Uuid
+  reviewerId     String @db.Uuid
+
+  decision     ReviewDecision
+  remarks      String
+  awardedPaise BigInt?
+
+  previousStatus ApplicationStatus
+  newStatus      ApplicationStatus
+
+  application ScholarshipApplication @relation(fields: [applicationId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  reviewer    User                   @relation(fields: [reviewerId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+
+  @@index([organizationId, applicationId])
+  @@index([reviewerId])
+  @@map("application_reviews")
+}
+
 model ScholarshipApplication {
+  awardedPaise     BigInt?
+  reviews          ApplicationReview[]
   verificationJobs VerificationJob[]
-  id               String            @id @default(uuid()) @db.Uuid
-  organizationId   String            @db.Uuid
-  campaignId       String            @db.Uuid
+  id               String              @id @default(uuid()) @db.Uuid
+  organizationId   String              @db.Uuid
+  campaignId       String              @db.Uuid
 
   applicantName  String
   applicantEmail String

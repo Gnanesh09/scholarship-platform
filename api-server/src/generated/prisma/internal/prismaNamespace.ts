@@ -404,6 +404,7 @@ export const ModelName = {
   ApiKey: 'ApiKey',
   ApiUsageEvent: 'ApiUsageEvent',
   ScholarshipCampaign: 'ScholarshipCampaign',
+  ApplicationReview: 'ApplicationReview',
   ScholarshipApplication: 'ScholarshipApplication',
   ApplicationDocument: 'ApplicationDocument'
 } as const
@@ -421,7 +422,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "verificationJob" | "user" | "organization" | "organizationMember" | "apiKey" | "apiUsageEvent" | "scholarshipCampaign" | "scholarshipApplication" | "applicationDocument"
+    modelProps: "verificationJob" | "user" | "organization" | "organizationMember" | "apiKey" | "apiUsageEvent" | "scholarshipCampaign" | "applicationReview" | "scholarshipApplication" | "applicationDocument"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -943,6 +944,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ApplicationReview: {
+      payload: Prisma.$ApplicationReviewPayload<ExtArgs>
+      fields: Prisma.ApplicationReviewFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ApplicationReviewFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApplicationReviewPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ApplicationReviewFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApplicationReviewPayload>
+        }
+        findFirst: {
+          args: Prisma.ApplicationReviewFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApplicationReviewPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ApplicationReviewFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApplicationReviewPayload>
+        }
+        findMany: {
+          args: Prisma.ApplicationReviewFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApplicationReviewPayload>[]
+        }
+        create: {
+          args: Prisma.ApplicationReviewCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApplicationReviewPayload>
+        }
+        createMany: {
+          args: Prisma.ApplicationReviewCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ApplicationReviewCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApplicationReviewPayload>[]
+        }
+        delete: {
+          args: Prisma.ApplicationReviewDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApplicationReviewPayload>
+        }
+        update: {
+          args: Prisma.ApplicationReviewUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApplicationReviewPayload>
+        }
+        deleteMany: {
+          args: Prisma.ApplicationReviewDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ApplicationReviewUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ApplicationReviewUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApplicationReviewPayload>[]
+        }
+        upsert: {
+          args: Prisma.ApplicationReviewUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApplicationReviewPayload>
+        }
+        aggregate: {
+          args: Prisma.ApplicationReviewAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateApplicationReview>
+        }
+        groupBy: {
+          args: Prisma.ApplicationReviewGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ApplicationReviewGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ApplicationReviewCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ApplicationReviewCountAggregateOutputType> | number
+        }
+      }
+    }
     ScholarshipApplication: {
       payload: Prisma.$ScholarshipApplicationPayload<ExtArgs>
       fields: Prisma.ScholarshipApplicationFieldRefs
@@ -1226,6 +1301,7 @@ export type ApiUsageEventScalarFieldEnum = (typeof ApiUsageEventScalarFieldEnum)
 
 
 export const ScholarshipCampaignScalarFieldEnum = {
+  allocatedPaise: 'allocatedPaise',
   id: 'id',
   organizationId: 'organizationId',
   createdById: 'createdById',
@@ -1245,7 +1321,24 @@ export const ScholarshipCampaignScalarFieldEnum = {
 export type ScholarshipCampaignScalarFieldEnum = (typeof ScholarshipCampaignScalarFieldEnum)[keyof typeof ScholarshipCampaignScalarFieldEnum]
 
 
+export const ApplicationReviewScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  applicationId: 'applicationId',
+  reviewerId: 'reviewerId',
+  decision: 'decision',
+  remarks: 'remarks',
+  awardedPaise: 'awardedPaise',
+  previousStatus: 'previousStatus',
+  newStatus: 'newStatus',
+  createdAt: 'createdAt'
+} as const
+
+export type ApplicationReviewScalarFieldEnum = (typeof ApplicationReviewScalarFieldEnum)[keyof typeof ApplicationReviewScalarFieldEnum]
+
+
 export const ScholarshipApplicationScalarFieldEnum = {
+  awardedPaise: 'awardedPaise',
   id: 'id',
   organizationId: 'organizationId',
   campaignId: 'campaignId',
@@ -1480,6 +1573,20 @@ export type ListEnumCampaignStatusFieldRefInput<$PrismaModel> = FieldRefInputTyp
 
 
 /**
+ * Reference to a field of type 'ReviewDecision'
+ */
+export type EnumReviewDecisionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReviewDecision'>
+    
+
+
+/**
+ * Reference to a field of type 'ReviewDecision[]'
+ */
+export type ListEnumReviewDecisionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReviewDecision[]'>
+    
+
+
+/**
  * Reference to a field of type 'ApplicationStatus'
  */
 export type EnumApplicationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ApplicationStatus'>
@@ -1664,6 +1771,7 @@ export type GlobalOmitConfig = {
   apiKey?: Prisma.ApiKeyOmit
   apiUsageEvent?: Prisma.ApiUsageEventOmit
   scholarshipCampaign?: Prisma.ScholarshipCampaignOmit
+  applicationReview?: Prisma.ApplicationReviewOmit
   scholarshipApplication?: Prisma.ScholarshipApplicationOmit
   applicationDocument?: Prisma.ApplicationDocumentOmit
 }

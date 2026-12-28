@@ -206,6 +206,7 @@ export type UserWhereInput = {
   isActive?: Prisma.BoolFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  applicationReviews?: Prisma.ApplicationReviewListRelationFilter
   verificationJobs?: Prisma.VerificationJobListRelationFilter
   memberships?: Prisma.OrganizationMemberListRelationFilter
   createdApiKeys?: Prisma.ApiKeyListRelationFilter
@@ -222,6 +223,7 @@ export type UserOrderByWithRelationInput = {
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  applicationReviews?: Prisma.ApplicationReviewOrderByRelationAggregateInput
   verificationJobs?: Prisma.VerificationJobOrderByRelationAggregateInput
   memberships?: Prisma.OrganizationMemberOrderByRelationAggregateInput
   createdApiKeys?: Prisma.ApiKeyOrderByRelationAggregateInput
@@ -241,6 +243,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   isActive?: Prisma.BoolFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  applicationReviews?: Prisma.ApplicationReviewListRelationFilter
   verificationJobs?: Prisma.VerificationJobListRelationFilter
   memberships?: Prisma.OrganizationMemberListRelationFilter
   createdApiKeys?: Prisma.ApiKeyListRelationFilter
@@ -285,6 +288,7 @@ export type UserCreateInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  applicationReviews?: Prisma.ApplicationReviewCreateNestedManyWithoutReviewerInput
   verificationJobs?: Prisma.VerificationJobCreateNestedManyWithoutRequestedByInput
   memberships?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
   createdApiKeys?: Prisma.ApiKeyCreateNestedManyWithoutCreatedByInput
@@ -301,6 +305,7 @@ export type UserUncheckedCreateInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  applicationReviews?: Prisma.ApplicationReviewUncheckedCreateNestedManyWithoutReviewerInput
   verificationJobs?: Prisma.VerificationJobUncheckedCreateNestedManyWithoutRequestedByInput
   memberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
   createdApiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutCreatedByInput
@@ -317,6 +322,7 @@ export type UserUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  applicationReviews?: Prisma.ApplicationReviewUpdateManyWithoutReviewerNestedInput
   verificationJobs?: Prisma.VerificationJobUpdateManyWithoutRequestedByNestedInput
   memberships?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
   createdApiKeys?: Prisma.ApiKeyUpdateManyWithoutCreatedByNestedInput
@@ -333,6 +339,7 @@ export type UserUncheckedUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  applicationReviews?: Prisma.ApplicationReviewUncheckedUpdateManyWithoutReviewerNestedInput
   verificationJobs?: Prisma.VerificationJobUncheckedUpdateManyWithoutRequestedByNestedInput
   memberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
   createdApiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -496,6 +503,20 @@ export type UserUpdateOneRequiredWithoutCampaignsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCampaignsInput, Prisma.UserUpdateWithoutCampaignsInput>, Prisma.UserUncheckedUpdateWithoutCampaignsInput>
 }
 
+export type UserCreateNestedOneWithoutApplicationReviewsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutApplicationReviewsInput, Prisma.UserUncheckedCreateWithoutApplicationReviewsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApplicationReviewsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutApplicationReviewsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutApplicationReviewsInput, Prisma.UserUncheckedCreateWithoutApplicationReviewsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApplicationReviewsInput
+  upsert?: Prisma.UserUpsertWithoutApplicationReviewsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutApplicationReviewsInput, Prisma.UserUpdateWithoutApplicationReviewsInput>, Prisma.UserUncheckedUpdateWithoutApplicationReviewsInput>
+}
+
 export type UserCreateWithoutVerificationJobsInput = {
   id?: string
   name: string
@@ -505,6 +526,7 @@ export type UserCreateWithoutVerificationJobsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  applicationReviews?: Prisma.ApplicationReviewCreateNestedManyWithoutReviewerInput
   memberships?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
   createdApiKeys?: Prisma.ApiKeyCreateNestedManyWithoutCreatedByInput
   revokedApiKeys?: Prisma.ApiKeyCreateNestedManyWithoutRevokedByInput
@@ -520,6 +542,7 @@ export type UserUncheckedCreateWithoutVerificationJobsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  applicationReviews?: Prisma.ApplicationReviewUncheckedCreateNestedManyWithoutReviewerInput
   memberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
   createdApiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutCreatedByInput
   revokedApiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutRevokedByInput
@@ -551,6 +574,7 @@ export type UserUpdateWithoutVerificationJobsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  applicationReviews?: Prisma.ApplicationReviewUpdateManyWithoutReviewerNestedInput
   memberships?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
   createdApiKeys?: Prisma.ApiKeyUpdateManyWithoutCreatedByNestedInput
   revokedApiKeys?: Prisma.ApiKeyUpdateManyWithoutRevokedByNestedInput
@@ -566,6 +590,7 @@ export type UserUncheckedUpdateWithoutVerificationJobsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  applicationReviews?: Prisma.ApplicationReviewUncheckedUpdateManyWithoutReviewerNestedInput
   memberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
   createdApiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutCreatedByNestedInput
   revokedApiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -581,6 +606,7 @@ export type UserCreateWithoutMembershipsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  applicationReviews?: Prisma.ApplicationReviewCreateNestedManyWithoutReviewerInput
   verificationJobs?: Prisma.VerificationJobCreateNestedManyWithoutRequestedByInput
   createdApiKeys?: Prisma.ApiKeyCreateNestedManyWithoutCreatedByInput
   revokedApiKeys?: Prisma.ApiKeyCreateNestedManyWithoutRevokedByInput
@@ -596,6 +622,7 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  applicationReviews?: Prisma.ApplicationReviewUncheckedCreateNestedManyWithoutReviewerInput
   verificationJobs?: Prisma.VerificationJobUncheckedCreateNestedManyWithoutRequestedByInput
   createdApiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutCreatedByInput
   revokedApiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutRevokedByInput
@@ -627,6 +654,7 @@ export type UserUpdateWithoutMembershipsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  applicationReviews?: Prisma.ApplicationReviewUpdateManyWithoutReviewerNestedInput
   verificationJobs?: Prisma.VerificationJobUpdateManyWithoutRequestedByNestedInput
   createdApiKeys?: Prisma.ApiKeyUpdateManyWithoutCreatedByNestedInput
   revokedApiKeys?: Prisma.ApiKeyUpdateManyWithoutRevokedByNestedInput
@@ -642,6 +670,7 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  applicationReviews?: Prisma.ApplicationReviewUncheckedUpdateManyWithoutReviewerNestedInput
   verificationJobs?: Prisma.VerificationJobUncheckedUpdateManyWithoutRequestedByNestedInput
   createdApiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutCreatedByNestedInput
   revokedApiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -657,6 +686,7 @@ export type UserCreateWithoutCreatedApiKeysInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  applicationReviews?: Prisma.ApplicationReviewCreateNestedManyWithoutReviewerInput
   verificationJobs?: Prisma.VerificationJobCreateNestedManyWithoutRequestedByInput
   memberships?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
   revokedApiKeys?: Prisma.ApiKeyCreateNestedManyWithoutRevokedByInput
@@ -672,6 +702,7 @@ export type UserUncheckedCreateWithoutCreatedApiKeysInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  applicationReviews?: Prisma.ApplicationReviewUncheckedCreateNestedManyWithoutReviewerInput
   verificationJobs?: Prisma.VerificationJobUncheckedCreateNestedManyWithoutRequestedByInput
   memberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
   revokedApiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutRevokedByInput
@@ -692,6 +723,7 @@ export type UserCreateWithoutRevokedApiKeysInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  applicationReviews?: Prisma.ApplicationReviewCreateNestedManyWithoutReviewerInput
   verificationJobs?: Prisma.VerificationJobCreateNestedManyWithoutRequestedByInput
   memberships?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
   createdApiKeys?: Prisma.ApiKeyCreateNestedManyWithoutCreatedByInput
@@ -707,6 +739,7 @@ export type UserUncheckedCreateWithoutRevokedApiKeysInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  applicationReviews?: Prisma.ApplicationReviewUncheckedCreateNestedManyWithoutReviewerInput
   verificationJobs?: Prisma.VerificationJobUncheckedCreateNestedManyWithoutRequestedByInput
   memberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
   createdApiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutCreatedByInput
@@ -738,6 +771,7 @@ export type UserUpdateWithoutCreatedApiKeysInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  applicationReviews?: Prisma.ApplicationReviewUpdateManyWithoutReviewerNestedInput
   verificationJobs?: Prisma.VerificationJobUpdateManyWithoutRequestedByNestedInput
   memberships?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
   revokedApiKeys?: Prisma.ApiKeyUpdateManyWithoutRevokedByNestedInput
@@ -753,6 +787,7 @@ export type UserUncheckedUpdateWithoutCreatedApiKeysInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  applicationReviews?: Prisma.ApplicationReviewUncheckedUpdateManyWithoutReviewerNestedInput
   verificationJobs?: Prisma.VerificationJobUncheckedUpdateManyWithoutRequestedByNestedInput
   memberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
   revokedApiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutRevokedByNestedInput
@@ -779,6 +814,7 @@ export type UserUpdateWithoutRevokedApiKeysInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  applicationReviews?: Prisma.ApplicationReviewUpdateManyWithoutReviewerNestedInput
   verificationJobs?: Prisma.VerificationJobUpdateManyWithoutRequestedByNestedInput
   memberships?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
   createdApiKeys?: Prisma.ApiKeyUpdateManyWithoutCreatedByNestedInput
@@ -794,6 +830,7 @@ export type UserUncheckedUpdateWithoutRevokedApiKeysInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  applicationReviews?: Prisma.ApplicationReviewUncheckedUpdateManyWithoutReviewerNestedInput
   verificationJobs?: Prisma.VerificationJobUncheckedUpdateManyWithoutRequestedByNestedInput
   memberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
   createdApiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -809,6 +846,7 @@ export type UserCreateWithoutCampaignsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  applicationReviews?: Prisma.ApplicationReviewCreateNestedManyWithoutReviewerInput
   verificationJobs?: Prisma.VerificationJobCreateNestedManyWithoutRequestedByInput
   memberships?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
   createdApiKeys?: Prisma.ApiKeyCreateNestedManyWithoutCreatedByInput
@@ -824,6 +862,7 @@ export type UserUncheckedCreateWithoutCampaignsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  applicationReviews?: Prisma.ApplicationReviewUncheckedCreateNestedManyWithoutReviewerInput
   verificationJobs?: Prisma.VerificationJobUncheckedCreateNestedManyWithoutRequestedByInput
   memberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
   createdApiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutCreatedByInput
@@ -855,6 +894,7 @@ export type UserUpdateWithoutCampaignsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  applicationReviews?: Prisma.ApplicationReviewUpdateManyWithoutReviewerNestedInput
   verificationJobs?: Prisma.VerificationJobUpdateManyWithoutRequestedByNestedInput
   memberships?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
   createdApiKeys?: Prisma.ApiKeyUpdateManyWithoutCreatedByNestedInput
@@ -870,10 +910,91 @@ export type UserUncheckedUpdateWithoutCampaignsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  applicationReviews?: Prisma.ApplicationReviewUncheckedUpdateManyWithoutReviewerNestedInput
   verificationJobs?: Prisma.VerificationJobUncheckedUpdateManyWithoutRequestedByNestedInput
   memberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
   createdApiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutCreatedByNestedInput
   revokedApiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutRevokedByNestedInput
+}
+
+export type UserCreateWithoutApplicationReviewsInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  platformRole?: $Enums.PlatformRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  verificationJobs?: Prisma.VerificationJobCreateNestedManyWithoutRequestedByInput
+  memberships?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  createdApiKeys?: Prisma.ApiKeyCreateNestedManyWithoutCreatedByInput
+  revokedApiKeys?: Prisma.ApiKeyCreateNestedManyWithoutRevokedByInput
+  campaigns?: Prisma.ScholarshipCampaignCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutApplicationReviewsInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  platformRole?: $Enums.PlatformRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  verificationJobs?: Prisma.VerificationJobUncheckedCreateNestedManyWithoutRequestedByInput
+  memberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  createdApiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutCreatedByInput
+  revokedApiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutRevokedByInput
+  campaigns?: Prisma.ScholarshipCampaignUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutApplicationReviewsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutApplicationReviewsInput, Prisma.UserUncheckedCreateWithoutApplicationReviewsInput>
+}
+
+export type UserUpsertWithoutApplicationReviewsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutApplicationReviewsInput, Prisma.UserUncheckedUpdateWithoutApplicationReviewsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutApplicationReviewsInput, Prisma.UserUncheckedCreateWithoutApplicationReviewsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutApplicationReviewsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutApplicationReviewsInput, Prisma.UserUncheckedUpdateWithoutApplicationReviewsInput>
+}
+
+export type UserUpdateWithoutApplicationReviewsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  platformRole?: Prisma.EnumPlatformRoleFieldUpdateOperationsInput | $Enums.PlatformRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  verificationJobs?: Prisma.VerificationJobUpdateManyWithoutRequestedByNestedInput
+  memberships?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  createdApiKeys?: Prisma.ApiKeyUpdateManyWithoutCreatedByNestedInput
+  revokedApiKeys?: Prisma.ApiKeyUpdateManyWithoutRevokedByNestedInput
+  campaigns?: Prisma.ScholarshipCampaignUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutApplicationReviewsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  platformRole?: Prisma.EnumPlatformRoleFieldUpdateOperationsInput | $Enums.PlatformRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  verificationJobs?: Prisma.VerificationJobUncheckedUpdateManyWithoutRequestedByNestedInput
+  memberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  createdApiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutCreatedByNestedInput
+  revokedApiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutRevokedByNestedInput
+  campaigns?: Prisma.ScholarshipCampaignUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 
@@ -882,6 +1003,7 @@ export type UserUncheckedUpdateWithoutCampaignsInput = {
  */
 
 export type UserCountOutputType = {
+  applicationReviews: number
   verificationJobs: number
   memberships: number
   createdApiKeys: number
@@ -890,6 +1012,7 @@ export type UserCountOutputType = {
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  applicationReviews?: boolean | UserCountOutputTypeCountApplicationReviewsArgs
   verificationJobs?: boolean | UserCountOutputTypeCountVerificationJobsArgs
   memberships?: boolean | UserCountOutputTypeCountMembershipsArgs
   createdApiKeys?: boolean | UserCountOutputTypeCountCreatedApiKeysArgs
@@ -905,6 +1028,13 @@ export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
    * Select specific fields to fetch from the UserCountOutputType
    */
   select?: Prisma.UserCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountApplicationReviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ApplicationReviewWhereInput
 }
 
 /**
@@ -952,6 +1082,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  applicationReviews?: boolean | Prisma.User$applicationReviewsArgs<ExtArgs>
   verificationJobs?: boolean | Prisma.User$verificationJobsArgs<ExtArgs>
   memberships?: boolean | Prisma.User$membershipsArgs<ExtArgs>
   createdApiKeys?: boolean | Prisma.User$createdApiKeysArgs<ExtArgs>
@@ -995,6 +1126,7 @@ export type UserSelectScalar = {
 
 export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "passwordHash" | "platformRole" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  applicationReviews?: boolean | Prisma.User$applicationReviewsArgs<ExtArgs>
   verificationJobs?: boolean | Prisma.User$verificationJobsArgs<ExtArgs>
   memberships?: boolean | Prisma.User$membershipsArgs<ExtArgs>
   createdApiKeys?: boolean | Prisma.User$createdApiKeysArgs<ExtArgs>
@@ -1008,6 +1140,7 @@ export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
   objects: {
+    applicationReviews: Prisma.$ApplicationReviewPayload<ExtArgs>[]
     verificationJobs: Prisma.$VerificationJobPayload<ExtArgs>[]
     memberships: Prisma.$OrganizationMemberPayload<ExtArgs>[]
     createdApiKeys: Prisma.$ApiKeyPayload<ExtArgs>[]
@@ -1417,6 +1550,7 @@ readonly fields: UserFieldRefs;
  */
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  applicationReviews<T extends Prisma.User$applicationReviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$applicationReviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApplicationReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   verificationJobs<T extends Prisma.User$verificationJobsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$verificationJobsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VerificationJobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   memberships<T extends Prisma.User$membershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$membershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrganizationMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdApiKeys<T extends Prisma.User$createdApiKeysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdApiKeysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApiKeyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1849,6 +1983,30 @@ export type UserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Limit how many Users to delete.
    */
   limit?: number
+}
+
+/**
+ * User.applicationReviews
+ */
+export type User$applicationReviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ApplicationReview
+   */
+  select?: Prisma.ApplicationReviewSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ApplicationReview
+   */
+  omit?: Prisma.ApplicationReviewOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ApplicationReviewInclude<ExtArgs> | null
+  where?: Prisma.ApplicationReviewWhereInput
+  orderBy?: Prisma.ApplicationReviewOrderByWithRelationInput | Prisma.ApplicationReviewOrderByWithRelationInput[]
+  cursor?: Prisma.ApplicationReviewWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ApplicationReviewScalarFieldEnum | Prisma.ApplicationReviewScalarFieldEnum[]
 }
 
 /**

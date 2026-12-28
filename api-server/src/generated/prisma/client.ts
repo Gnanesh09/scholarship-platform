@@ -77,6 +77,11 @@ export type ApiUsageEvent = Prisma.ApiUsageEventModel
  */
 export type ScholarshipCampaign = Prisma.ScholarshipCampaignModel
 /**
+ * Model ApplicationReview
+ * 
+ */
+export type ApplicationReview = Prisma.ApplicationReviewModel
+/**
  * Model ScholarshipApplication
  * 
  */

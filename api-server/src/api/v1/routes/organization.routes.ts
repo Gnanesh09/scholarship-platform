@@ -9,7 +9,12 @@ import {
 } from "../controllers/organization.controller";
 import { trackRoute } from "../../../middleware/metrics.middleware";
 import { registerOrganizationController } from "../controllers/organization.controller";
-
+import {
+  getApplicationReviewController,
+  decideApplicationController,
+  getReviewHistoryController,
+  getCampaignBudgetController,
+} from "../controllers/review.controller";
 import {
   createApiKeyController,
   listApiKeysController,
@@ -225,6 +230,62 @@ router.get(
   requireRole("OWNER", "ADMIN", "REVIEWER"),
 
   listVerificationJobsController,
+);
+
+router.get(
+  "/:organizationId/applications/:applicationId/review",
+
+  trackRoute(
+    "/api/v1/organizations/:organizationId/applications/:applicationId/review",
+  ),
+
+  authenticate,
+  requireOrganization,
+  requireRole("OWNER", "ADMIN", "REVIEWER"),
+
+  getApplicationReviewController,
+);
+
+router.post(
+  "/:organizationId/applications/:applicationId/decision",
+
+  trackRoute(
+    "/api/v1/organizations/:organizationId/applications/:applicationId/decision",
+  ),
+
+  authenticate,
+  requireOrganization,
+  requireRole("OWNER", "ADMIN"),
+
+  decideApplicationController,
+);
+
+router.get(
+  "/:organizationId/applications/:applicationId/history",
+
+  trackRoute(
+    "/api/v1/organizations/:organizationId/applications/:applicationId/history",
+  ),
+
+  authenticate,
+  requireOrganization,
+  requireRole("OWNER", "ADMIN", "REVIEWER"),
+
+  getReviewHistoryController,
+);
+
+router.get(
+  "/:organizationId/campaigns/:campaignId/budget",
+
+  trackRoute(
+    "/api/v1/organizations/:organizationId/campaigns/:campaignId/budget",
+  ),
+
+  authenticate,
+  requireOrganization,
+  requireRole("OWNER", "ADMIN"),
+
+  getCampaignBudgetController,
 );
 
 export default router;
